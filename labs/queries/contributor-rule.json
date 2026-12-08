@@ -1,0 +1,24 @@
+{
+  "Schema": {
+    "Name": "CloudWatchLogRule",
+    "Version": 1
+  },
+  "LogGroupNames": [
+    "/aws/containerinsights/YOUR_CLUSTER_NAME/application"
+  ],
+  "LogFormat": "JSON",
+  "Contribution": {
+    "Keys": [
+      "$.data.service"
+    ],
+    "Filters": [
+      {
+        "Match": "$.data.severity",
+        "In": [
+          "ERROR"
+        ]
+      }
+    ]
+  },
+  "AggregateOn": "Count"
+}

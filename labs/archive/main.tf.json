@@ -1,0 +1,207 @@
+{
+  "terraform": {
+    "required_version": ">= 1.10, < 2.0",
+    "required_providers": {
+      "aws": {
+        "source": "hashicorp/aws",
+        "version": "~> 6.0"
+      }
+    }
+  },
+  "provider": {
+    "aws": {
+      "region": "${var.region}"
+    }
+  },
+  "variable": {
+    "region": {
+      "type": "string",
+      "default": "us-east-1"
+    },
+    "cluster_name": {
+      "type": "string"
+    }
+  },
+  "data": {
+    "aws_caller_identity": {
+      "current": {}
+    },
+    "aws_partition": {
+      "current": {}
+    }
+  },
+  "locals": {
+    "bucket": "${var.cluster_name}-${data.aws_caller_identity.current.account_id}-${var.region}-archive"
+  },
+  "resource": {
+    "aws_s3_bucket": {
+      "archive": {
+        "bucket": "${local.bucket}",
+        "force_destroy": false
+      }
+    },
+    "aws_s3_bucket_public_access_block": {
+      "archive": {
+        "bucket": "${aws_s3_bucket.archive.id}",
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      }
+    },
+    "aws_s3_bucket_server_side_encryption_configuration": {
+      "archive": {
+        "bucket": "${aws_s3_bucket.archive.id}",
+        "rule": {
+          "apply_server_side_encryption_by_default": {
+            "sse_algorithm": "AES256"
+          }
+        }
+      }
+    },
+    "aws_s3_bucket_lifecycle_configuration": {
+      "archive": {
+        "bucket": "${aws_s3_bucket.archive.id}",
+        "rule": {
+          "id": "expire-lab",
+          "status": "Enabled",
+          "filter": {},
+          "expiration": {
+            "days": 7
+          },
+          "abort_incomplete_multipart_upload": {
+            "days_after_initiation": 1
+          }
+        }
+      }
+    },
+    "aws_iam_role": {
+      "firehose": {
+        "name": "${var.cluster_name}-firehose",
+        "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"firehose.amazonaws.com\"}}]}"
+      },
+      "logs": {
+        "name": "${var.cluster_name}-log-subscription",
+        "assume_role_policy": "${jsonencode({Version=\"2012-10-17\",Statement=[{Effect=\"Allow\",Action=\"sts:AssumeRole\",Principal={Service=\"logs.amazonaws.com\"},Condition={StringEquals={\"aws:SourceAccount\"=data.aws_caller_identity.current.account_id},ArnLike={\"aws:SourceArn\"=\"arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:*\"}}}]})}"
+      }
+    },
+    "aws_iam_role_policy": {
+      "firehose": {
+        "role": "${aws_iam_role.firehose.id}",
+        "policy": "${jsonencode({Version=\"2012-10-17\",Statement=[{Effect=\"Allow\",Action=[\"s3:GetBucketLocation\",\"s3:ListBucket\",\"s3:ListBucketMultipartUploads\"],Resource=aws_s3_bucket.archive.arn},{Effect=\"Allow\",Action=[\"s3:AbortMultipartUpload\",\"s3:GetObject\",\"s3:PutObject\"],Resource=\"${aws_s3_bucket.archive.arn}/*\"}]})}"
+      },
+      "logs": {
+        "role": "${aws_iam_role.logs.id}",
+        "policy": "${jsonencode({Version=\"2012-10-17\",Statement=[{Effect=\"Allow\",Action=[\"firehose:PutRecord\",\"firehose:PutRecordBatch\"],Resource=aws_kinesis_firehose_delivery_stream.archive.arn}]})}"
+      }
+    },
+    "aws_kinesis_firehose_delivery_stream": {
+      "archive": {
+        "name": "${var.cluster_name}-archive",
+        "destination": "extended_s3",
+        "extended_s3_configuration": {
+          "role_arn": "${aws_iam_role.firehose.arn}",
+          "bucket_arn": "${aws_s3_bucket.archive.arn}",
+          "prefix": "raw/!{timestamp:yyyy/MM/dd/HH}/",
+          "error_output_prefix": "errors/!{firehose:error-output-type}/",
+          "buffering_interval": 60,
+          "buffering_size": 1,
+          "compression_format": "UNCOMPRESSED"
+        },
+        "depends_on": [
+          "aws_iam_role_policy.firehose"
+        ]
+      }
+    },
+    "aws_cloudwatch_log_subscription_filter": {
+      "app": {
+        "name": "${var.cluster_name}-archive",
+        "log_group_name": "/aws/containerinsights/${var.cluster_name}/application",
+        "filter_pattern": "",
+        "destination_arn": "${aws_kinesis_firehose_delivery_stream.archive.arn}",
+        "role_arn": "${aws_iam_role.logs.arn}",
+        "depends_on": [
+          "aws_iam_role_policy.logs"
+        ]
+      }
+    },
+    "aws_glue_catalog_database": {
+      "archive": {
+        "name": "${replace(var.cluster_name,\"-\",\"_\")}_archive"
+      }
+    },
+    "aws_glue_catalog_table": {
+      "logs": {
+        "name": "logs",
+        "database_name": "${aws_glue_catalog_database.archive.name}",
+        "table_type": "EXTERNAL_TABLE",
+        "parameters": {
+          "EXTERNAL": "TRUE",
+          "classification": "json"
+        },
+        "storage_descriptor": {
+          "location": "s3://${aws_s3_bucket.archive.id}/curated/",
+          "input_format": "org.apache.hadoop.mapred.TextInputFormat",
+          "output_format": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+          "ser_de_info": {
+            "serialization_library": "org.openx.data.jsonserde.JsonSerDe"
+          },
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "string"
+            },
+            {
+              "name": "event_timestamp",
+              "type": "bigint"
+            },
+            {
+              "name": "source_account",
+              "type": "string"
+            },
+            {
+              "name": "log_group",
+              "type": "string"
+            },
+            {
+              "name": "log_stream",
+              "type": "string"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "aws_athena_workgroup": {
+      "lab": {
+        "name": "${var.cluster_name}",
+        "force_destroy": true,
+        "configuration": {
+          "bytes_scanned_cutoff_per_query": 100000000,
+          "enforce_workgroup_configuration": true,
+          "publish_cloudwatch_metrics_enabled": true,
+          "result_configuration": {
+            "output_location": "s3://${aws_s3_bucket.archive.id}/athena-results/",
+            "encryption_configuration": {
+              "encryption_option": "SSE_S3"
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "bucket": {
+      "value": "${aws_s3_bucket.archive.id}"
+    },
+    "database": {
+      "value": "${aws_glue_catalog_database.archive.name}"
+    },
+    "workgroup": {
+      "value": "${aws_athena_workgroup.lab.name}"
+    }
+  }
+}

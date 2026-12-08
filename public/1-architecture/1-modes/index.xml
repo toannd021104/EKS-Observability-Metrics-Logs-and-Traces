@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>1.1 Select collectors without duplicating ingestion on Amazon EKS Logging, Monitoring &amp; Observability</title>
+    <link>http://localhost:1393/1-architecture/1-modes/</link>
+    <description>Recent content in 1.1 Select collectors without duplicating ingestion on Amazon EKS Logging, Monitoring &amp; Observability</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <atom:link href="http://localhost:1393/1-architecture/1-modes/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

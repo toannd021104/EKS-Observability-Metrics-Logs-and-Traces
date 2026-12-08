@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/5-query/1-live-queries/">
+  <link rel="canonical" href="http://localhost:1393/5-query/1-live-queries/">
+  <title>5.1 Query recent logs, metrics and contributors · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/5-query/1-live-queries/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">5.1 Query recent logs, metrics and contributors</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" aria-current="page">5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/5-query/">5. Query evidence and visualize the right signal</a><span aria-hidden="true">/</span><span aria-current="page">5.1 Query recent logs, metrics and contributors</span></nav>
+    <article id="body-inner">
+      <h1>5.1 Query recent logs, metrics and contributors</h1>
+      <h2 id="logs-isolate-a-failed-request-before-broadening-the-search">Logs: isolate a failed request before broadening the search</h2>
+<p>Generate <code>POST /orders?fail=1</code> through the existing local port-forward, then select only the application log group and the last 15 minutes in Logs Insights:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>fields @timestamp, data.service, data.route, data.severity, data.trace_id, kubernetes.pod_name
+</span></span><span style="display:flex;"><span>| filter data.severity = &#34;ERROR&#34;
+</span></span><span style="display:flex;"><span>| sort @timestamp desc
+</span></span><span style="display:flex;"><span>| limit 50
+</span></span></code></pre></div><p>Expected: error records from both the failed inventory span and the API&rsquo;s downstream exception. Filter the selected <code>data.trace_id</code> to correlate them. These are structured fields produced by the supplied merge configuration, not universal CloudWatch field names. Start with <code>fields @message | limit 5</code> if your records differ. See <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html">Logs Insights syntax</a>
+.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>filter data.service = &#34;orders-api&#34;
+</span></span><span style="display:flex;"><span>| stats count(*) as logged_requests by bin(1m), data.severity
+</span></span></code></pre></div><p>This counts emitted log events in the selected range. It is not a request-rate SLO if records were sampled, dropped or emitted multiple times per request.</p>
+<p>The current Console may call this navigation area <strong>Log Analytics</strong>. Select the Logs Insights QL engine for these examples; the query language is not Metrics Insights SQL.</p>
+<h2 id="metrics-insights-and-metric-math">Metrics Insights and Metric Math</h2>
+<p>In the CloudWatch metric query editor, while the native profile has recent data:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#000;font-weight:bold">SELECT</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">AVG</span>(node_cpu_utilization)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">FROM</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">SCHEMA</span>(<span style="color:#d14">&#34;ContainerInsights&#34;</span>,<span style="color:#bbb"> </span>ClusterName,<span style="color:#bbb"> </span>InstanceId,<span style="color:#bbb"> </span>NodeName)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">WHERE</span><span style="color:#bbb"> </span>ClusterName<span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">=</span><span style="color:#bbb"> </span><span style="color:#d14">&#39;YOUR_CLUSTER_NAME&#39;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">GROUP</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">BY</span><span style="color:#bbb"> </span>NodeName<span style="color:#bbb">
+</span></span></span></code></pre></div><p>The <code>SCHEMA</code> clause selects the exact node-level dimension set so a cluster-only aggregate is not grouped into an <code>Other</code> node. Replace the quoted cluster name with <code>CLUSTER_NAME</code>; the file <code>labs/queries/metrics-insights.sql</code> records the template. Discover the actual available series/dimensions first. Metrics Insights is SQL-like but is not the Logs Insights engine. <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage.html">AWS syntax</a>
+ defines available operations.</p>
+<p>For a bounded application error ratio in Prometheus/AMP mode:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-promql" data-lang="promql"><span style="display:flex;"><span><span style="color:#000;font-weight:bold">sum</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">rate</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">or</span><span style="color:#008080">ders_http_requests_total</span>{<span style="color:#900;font-weight:bold">service</span><span style="color:#000;font-weight:bold">=</span>&#34;<span style="color:#d14">orders-api</span>&#34;,<span style="color:#900;font-weight:bold">status</span><span style="color:#000;font-weight:bold">=</span>&#34;<span style="color:#d14">500</span>&#34;}[<span style="color:#d14">2m</span>]<span style="color:#000;font-weight:bold">))</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">/</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">clamp_min</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">sum</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">rate</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">or</span><span style="color:#008080">ders_http_requests_total</span>{<span style="color:#900;font-weight:bold">service</span><span style="color:#000;font-weight:bold">=</span>&#34;<span style="color:#d14">orders-api</span>&#34;}[<span style="color:#d14">2m</span>]<span style="color:#000;font-weight:bold">))</span>,<span style="color:#bbb"> </span><span style="color:#099">0.001</span><span style="color:#000;font-weight:bold">)</span><span style="color:#bbb">
+</span></span></span></code></pre></div><p>For CloudWatch Metric Math, use <code>100 * m_errors / m_requests</code> only after you have comparable count series with the same period/population and a nonzero denominator. The supplied native alarm module has an error count but <strong>no authoritative request-count metric</strong>; do not present an error ratio from that count alone. Filling all missing values with zero can hide a collector outage.</p>
+<h2 id="contributor-insights-and-dashboards">Contributor Insights and dashboards</h2>
+<p><code>labs/queries/contributor-rule.json</code> groups structured business error logs by <code>data.service</code>. Create it in CloudWatch <strong>Contributor Insights → Create rule → Custom rule</strong>, replace the log-group placeholder, enable it and generate fresh errors. Expected: a ranked service contribution over the interval, not a root-cause conclusion. Service keys are bounded; avoid request IDs as contributors unless the privacy/cost implications are intentional.</p>
+<p>The Terraform alerts module adds a CloudWatch dashboard; <code>grafana-orders.json</code> supplies the Prometheus view. Label panels with units and denominators. A previously populated CloudWatch panel may show old data after switching modes: inspect the latest timestamp before calling collection healthy.</p>
+<h2 id="inspect-the-reference-execution">Inspect the reference execution</h2>
+<p><figure><a href="/5-query/1-live-queries/log-correlation-record.png"><img src="/5-query/1-live-queries/log-correlation-record.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Recorded actual Logs Insights API results rendered for readability; this is an execution record, not a Console screenshot.</figcaption></figure>
+</p>
+<p>These observations were captured before teardown. Use your own resource names and current timestamps when repeating the lab.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/5-query/"><span>Previous</span><small>5. Query evidence and visualize the right signal</small></a>
+          <a class="next" href="/5-query/2-archive/"><span>Next</span><small>5.2 Archive through Firehose and query decoded records with Athena</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

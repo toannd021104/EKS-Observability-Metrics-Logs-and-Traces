@@ -1,0 +1,32 @@
+[
+  {
+    "logEventMessages": [
+      "{\"kubernetes\":{\"container_name\":\"cluster-autoscaler\"},\"log\":\"E1206 failed to refresh ASG cache: synthetic workshop probe\"}"
+    ],
+    "expectedMatches": 1
+  },
+  {
+    "logEventMessages": [
+      "{\"kubernetes\":{\"container_name\":\"cluster-autoscaler\"},\"log\":\"I1206 no unschedulable pods\"}"
+    ],
+    "expectedMatches": 0
+  },
+  {
+    "logEventMessages": [
+      "{\"kubernetes\":{\"container_name\":\"unrelated\"},\"log\":\"ERROR synthetic probe\"}"
+    ],
+    "expectedMatches": 0
+  },
+  {
+    "logEventMessages": [
+      "{\"kubernetes\": {\"container_name\": \"cluster-autoscaler\"}, \"log\": \"I1206 error count is zero; healthy scan\"}"
+    ],
+    "expectedMatches": 0
+  },
+  {
+    "logEventMessages": [
+      "{\"kubernetes\":{\"container_name\":\"cluster-autoscaler\"},\"log\":\"F1206 Failed to create provider: synthetic fatal credential error\"}"
+    ],
+    "expectedMatches": 1
+  }
+]

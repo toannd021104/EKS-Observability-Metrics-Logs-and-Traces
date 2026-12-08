@@ -1,0 +1,17 @@
+[
+  {
+    "chart": "fluent-bit",
+    "version": "0.2.1",
+    "archive_sha256_matches_index": true
+  },
+  {
+    "chart": "cloudwatch-reference",
+    "version": "8.0.1",
+    "archive_sha256_matches_index": true
+  },
+  {
+    "chart": "kube-prometheus-stack",
+    "version": "94.5.0",
+    "archive_sha256_matches_index": true
+  }
+]

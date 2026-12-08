@@ -1,0 +1,47 @@
+{
+  "actual_invalid_identity_error_lines": 2,
+  "fault": "projected token with incorrect audience",
+  "original_template_restored": true,
+  "alarm_transitions": [
+    {
+      "summary": "Alarm updated from ALARM to OK",
+      "time": "2026-12-06T08:27:17.727000+00:00"
+    },
+    {
+      "summary": "Alarm updated from OK to ALARM",
+      "time": "2026-12-06T08:26:17.726000+00:00"
+    },
+    {
+      "summary": "Alarm updated from ALARM to OK",
+      "time": "2026-12-06T08:22:17.725000+00:00"
+    },
+    {
+      "summary": "Alarm updated from OK to ALARM",
+      "time": "2026-12-06T08:19:17.726000+00:00"
+    },
+    {
+      "summary": "Alarm updated from INSUFFICIENT_DATA to OK",
+      "time": "2026-12-06T08:12:17.734000+00:00"
+    }
+  ],
+  "lambda_record_only_events": [
+    {
+      "alarm": "eks-observability-lab-ca-errors",
+      "state": "ALARM",
+      "event_id": "bbc4174e-b5ff-b446-c324-04e0be1795eb",
+      "action": "record-only"
+    },
+    {
+      "alarm": "eks-observability-lab-app-errors",
+      "state": "ALARM",
+      "event_id": "cf1211b6-efd3-3214-ff92-3b46707f2f6e",
+      "action": "record-only"
+    },
+    {
+      "alarm": "eks-observability-lab-ca-errors",
+      "state": "ALARM",
+      "event_id": "c5ae88f3-e8d6-1d87-a970-aaa33b12a636",
+      "action": "record-only"
+    }
+  ]
+}

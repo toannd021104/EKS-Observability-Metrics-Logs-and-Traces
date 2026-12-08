@@ -1,0 +1,25 @@
+baseURL = "http://localhost:1313/"
+theme = "hugo-theme-learn"
+title = "Amazon EKS Logging, Monitoring & Observability"
+defaultContentLanguage = "en"
+languageCode = "en-US"
+disableKinds = ["taxonomy", "term"]
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+[params]
+themeVariant = "workshop"
+shortTitle = "EKS Observability"
+description = "Trace telemetry from its source, build observable services, diagnose failures and design centralized operations."
+repositoryURL = ""
+sourceURL = ""
+labDownload = "downloads/lab-source.zip"
+disableBreadcrumb = false
+disableNextPrev = false
+[markup.goldmark.renderer]
+unsafe = true
+[markup.highlight]
+style = "github"
+[languages.en]
+languageName = "English"
+languageCode = "en-US"
+weight = 1

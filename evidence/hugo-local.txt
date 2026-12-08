@@ -1,0 +1,15 @@
+Start building sites … 
+hugo v0.128.0-e6d2712ee062321dc2fc49e963597dd5a6157660+extended linux/amd64 BuildDate=2024-06-25T16:15:48Z VendorInfo=gohugoio
+
+
+                   | EN   
+-------------------+------
+  Pages            |  69  
+  Paginator pages  |   0  
+  Non-page files   |  22  
+  Static files     | 103  
+  Processed images |   0  
+  Aliases          |   0  
+  Cleaned          |   0  
+
+Total in 240 ms

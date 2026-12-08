@@ -1,0 +1,27 @@
+{{- $url := .Destination -}}
+{{- $resolved := false -}}
+{{- $parsed := urls.Parse $url -}}
+{{- if and (not $parsed.Scheme) (not $parsed.Host) (hasSuffix $parsed.Path ".md") -}}
+  {{- $key := $parsed.Path -}}
+  {{- if not (hasPrefix $key "/") -}}
+    {{- $key = path.Join .Page.File.Dir $key -}}
+  {{- end -}}
+  {{- $key = strings.TrimSuffix ".md" $key | strings.TrimSuffix "_index" | strings.TrimSuffix "/" -}}
+  {{- if eq $key "" }}{{ $key = "/" }}{{ end -}}
+  {{- with .Page.Site.GetPage $key -}}
+    {{- $url = .RelPermalink -}}
+    {{- $resolved = true -}}
+    {{- with $parsed.RawQuery }}{{ $url = printf "%s?%s" $url . }}{{ end -}}
+    {{- with $parsed.Fragment }}{{ $url = printf "%s#%s" $url . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $resolved) (hasPrefix $url "/") (not (hasPrefix $url "//")) -}}
+  {{- $parsed := urls.Parse $url -}}
+  {{- with .Page.Site.GetPage $parsed.Path -}}
+    {{- $url = .RelPermalink -}}
+    {{- with $parsed.Fragment }}{{ $url = printf "%s#%s" $url . }}{{ end -}}
+  {{- else -}}
+    {{- $url = strings.TrimPrefix "/" $url | relURL -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $url | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

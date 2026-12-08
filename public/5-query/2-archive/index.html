@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/5-query/2-archive/">
+  <link rel="canonical" href="http://localhost:1393/5-query/2-archive/">
+  <title>5.2 Archive through Firehose and query decoded records with Athena · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/5-query/2-archive/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">5.2 Archive through Firehose and query decoded records with Athena</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" aria-current="page">5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/5-query/">5. Query evidence and visualize the right signal</a><span aria-hidden="true">/</span><span aria-current="page">5.2 Archive through Firehose and query decoded records with Athena</span></nav>
+    <article id="body-inner">
+      <h1>5.2 Archive through Firehose and query decoded records with Athena</h1>
+      <h2 id="storage-centralization-is-a-data-format-problem-too">Storage centralization is a data-format problem too</h2>
+<p>The subscription receives CloudWatch <strong>delivery envelopes</strong>, compressed with gzip. It does not receive a clean table of application JSON objects. This lab preserves the bytes in S3 through Firehose, then explicitly decodes selected objects into newline-delimited rows for Athena. Managed Firehose decompression/message extraction is another option; it requires reviewed processing configuration and schema handling.</p>
+<p><figure><a href="/5-query/2-archive/archive.svg"><img src="/5-query/2-archive/archive.svg" alt="Archive and decode before querying" loading="lazy"></a><figcaption class="diagram-caption">The decoder is a learner-run script, not a hidden Lambda. The raw and curated prefixes hold different formats.</figcaption></figure>
+</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span><span style="color:#0086b3">export</span> <span style="color:#008080">TF_VAR_region</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;</span><span style="color:#008080">$AWS_REGION</span><span style="color:#d14">&#34;</span> <span style="color:#008080">TF_VAR_cluster_name</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#34;</span><span style="color:#008080">$CLUSTER_NAME</span><span style="color:#d14">&#34;</span>
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/archive init
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/archive plan -out<span style="color:#000;font-weight:bold">=</span>../../.local/archive.tfplan
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/archive apply ../../.local/archive.tfplan
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/archive output -json &gt; .local/archive-outputs.json
+</span></span></code></pre></div><p>The module creates a private SSE-S3 bucket, Firehose delivery stream, subscription on the application group, a Glue table and an Athena workgroup with a 100 MB per-query cutoff. Existing logs are not replayed. Generate new business traffic, wait beyond the configured buffering interval and list <code>raw/</code> in the bucket from the output. A configured subscription without delivered objects is not verification.</p>
+<p>Download <strong>one actual object</strong> to <code>.local/raw.gz</code>, then:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>.local/venv/bin/python scripts/curate-archive.py .local/raw.gz .local/curated.ndjson
+</span></span></code></pre></div><p>The decoder handles concatenated gzip members and CloudWatch DATA_MESSAGE envelopes, skipping control messages. Upload the NDJSON under <code>curated/</code> in the same bucket. Each row preserves <code>event_id</code>, timestamp, source account, group, stream and message. Retries may produce duplicates; use event IDs when deriving counts.</p>
+<p>In Athena, choose the module&rsquo;s workgroup/database and run:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#000;font-weight:bold">SELECT</span><span style="color:#bbb"> </span>source_account,<span style="color:#bbb"> </span>json_extract_scalar(message,<span style="color:#bbb"> </span><span style="color:#d14">&#39;$.data.service&#39;</span>)<span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">AS</span><span style="color:#bbb"> </span>service,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">       </span><span style="color:#000;font-weight:bold">count</span>(<span style="color:#000;font-weight:bold">DISTINCT</span><span style="color:#bbb"> </span>event_id)<span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">AS</span><span style="color:#bbb"> </span>distinct_events<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">FROM</span><span style="color:#bbb"> </span>logs<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">WHERE</span><span style="color:#bbb"> </span>json_extract_scalar(message,<span style="color:#bbb"> </span><span style="color:#d14">&#39;$.data.severity&#39;</span>)<span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">=</span><span style="color:#bbb"> </span><span style="color:#d14">&#39;ERROR&#39;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#000;font-weight:bold">GROUP</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">BY</span><span style="color:#bbb"> </span><span style="color:#099">1</span>,<span style="color:#bbb"> </span><span style="color:#099">2</span>;<span style="color:#bbb">
+</span></span></span></code></pre></div><p>Expected: rows only after new error records were delivered, decoded and uploaded. This is an archived event count, not a real-time alert. JSON SerDe requires the format documented in <a href="https://docs.aws.amazon.com/athena/latest/ug/json-serde.html">Athena JSON guidance</a>
+. Bound bytes, use curated partitions/columnar formats for larger deployments, and avoid leaving duplicate raw and curated copies indefinitely. <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html">CloudWatch subscription delivery</a>
+ explains its separate retry/delivery semantics.</p>
+<h2 id="inspect-the-reference-execution">Inspect the reference execution</h2>
+<p><figure><a href="/5-query/2-archive/athena-record.png"><img src="/5-query/2-archive/athena-record.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Recorded actual Athena query result after decoding a delivered S3 object; the source account identifier is redacted.</figcaption></figure>
+</p>
+<p>These observations were captured before teardown. Use your own resource names and current timestamps when repeating the lab.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/5-query/1-live-queries/"><span>Previous</span><small>5.1 Query recent logs, metrics and contributors</small></a>
+          <a class="next" href="/6-alerting/"><span>Next</span><small>6. Turn observations into useful actions</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

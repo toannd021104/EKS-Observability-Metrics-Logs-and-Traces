@@ -1,0 +1,27 @@
+{
+  "retrieved_traces": 1,
+  "service_names": [
+    "inventory",
+    "orders-api"
+  ],
+  "segments": [
+    {
+      "name": "inventory",
+      "id": "e66dfa0d7118f4cb",
+      "trace_id": "1-6b151a7e-5b68496fdc3064d9992280cf",
+      "parent_id": "717681e7832d810d",
+      "error": false,
+      "fault": true,
+      "subsegment_count": 0
+    },
+    {
+      "name": "orders-api",
+      "id": "8bf7473a031e8dff",
+      "trace_id": "1-6b151a7e-5b68496fdc3064d9992280cf",
+      "parent_id": null,
+      "error": false,
+      "fault": true,
+      "subsegment_count": 1
+    }
+  ]
+}

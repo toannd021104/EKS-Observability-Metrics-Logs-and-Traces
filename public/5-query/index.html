@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/5-query/">
+  <link rel="canonical" href="http://localhost:1393/5-query/">
+  <title>5. Query evidence and visualize the right signal · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/5-query/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">5. Query evidence and visualize the right signal</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/5-query/" aria-current="page">5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><span aria-current="page">5. Query evidence and visualize the right signal</span></nav>
+    <article id="body-inner">
+      <h1>5. Query evidence and visualize the right signal</h1>
+      <h2 id="choose-a-query-engine-by-what-is-stored">Choose a query engine by what is stored</h2>
+<p>Logs Insights searches log records. Metrics Insights selects/aggregates CloudWatch time series. Metric Math combines series. PromQL evaluates Prometheus/AMP samples. Athena queries decoded objects in S3. A dashboard is a visualization surface, not another collector or a proof that data is correct.</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Input → output</th>
+<th>Appropriate use</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logs Insights</td>
+<td>Log records → query rows/aggregates</td>
+<td>Recent error context, Pod/trace lookup</td>
+<td>Scanning every group for every refresh</td>
+</tr>
+<tr>
+<td>Metric Filter</td>
+<td>New matching logs → numeric metric</td>
+<td>Count known autoscaler error shapes</td>
+<td>Expecting historical backfill or zero with no ingestion</td>
+</tr>
+<tr>
+<td>Subscription Filter</td>
+<td>New matching log batches → stream destination</td>
+<td>Delivery/archival/processing</td>
+<td>Treating it as a numerical alarm</td>
+</tr>
+<tr>
+<td>Contributor Insights</td>
+<td>Matching records → ranked contributors</td>
+<td>Top noisy services or bounded identities</td>
+<td>Equating a contributor rank with a cause</td>
+</tr>
+<tr>
+<td>Metrics Insights</td>
+<td>CloudWatch series → SQL-like aggregate</td>
+<td>Dynamic fleet/cluster queries</td>
+<td>Using Logs Insights syntax</td>
+</tr>
+<tr>
+<td>Metric Math</td>
+<td>Numeric series → derived numeric series</td>
+<td>Error ratios and per-capacity values</td>
+<td>Dividing incompatible dimensions or hiding missing data</td>
+</tr>
+<tr>
+<td>PromQL</td>
+<td>Sampled series → vectors/scalars</td>
+<td>Rates, histograms, object-state rules</td>
+<td>Summing counters before handling resets</td>
+</tr>
+<tr>
+<td>Athena</td>
+<td>S3 table rows → SQL results</td>
+<td>Historical/cross-dataset investigations</td>
+<td>Querying raw compressed subscription envelopes as app JSON</td>
+</tr>
+</tbody>
+</table>
+<p>Proceed to <a href="/5-query/1-live-queries/">live queries</a>
+ and <a href="/5-query/2-archive/">archive/Athena</a>
+. At every step, bound the time window, name the group/namespace/workspace and record what no result would mean.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/4-metrics/4-resource-api/"><span>Previous</span><small>4.4 Distinguish autoscaling resource metrics from monitoring</small></a>
+          <a class="next" href="/5-query/1-live-queries/"><span>Next</span><small>5.1 Query recent logs, metrics and contributors</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+{
+  "terraform": {
+    "required_version": ">= 1.10, < 2.0",
+    "required_providers": {
+      "aws": {
+        "source": "hashicorp/aws",
+        "version": "~> 6.0"
+      }
+    }
+  },
+  "provider": {
+    "aws": {
+      "region": "${var.region}"
+    }
+  },
+  "variable": {
+    "region": {
+      "type": "string",
+      "default": "us-east-1"
+    },
+    "sink_arn": {
+      "type": "string"
+    }
+  },
+  "resource": {
+    "aws_oam_link": {
+      "lab": {
+        "sink_identifier": "${var.sink_arn}",
+        "label_template": "$AccountName",
+        "resource_types": [
+          "AWS::CloudWatch::Metric",
+          "AWS::Logs::LogGroup"
+        ]
+      }
+    }
+  }
+}

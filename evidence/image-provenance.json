@@ -1,0 +1,106 @@
+[
+  {
+    "path": "workshop/content/6-alerting/2-faults/pod-fault-record.png",
+    "kind": "Rendered actual execution record",
+    "source": "Sanitized API observations in evidence/; not a Console screenshot",
+    "capture_date": "2026-12-06",
+    "sha256": "bb3f081d0f91034986449389255b0c39e01a86de3120cd246f3747b1a331c788",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/6-alerting/2-faults/node-fault-record.png",
+    "kind": "Rendered actual execution record",
+    "source": "Sanitized API observations in evidence/; not a Console screenshot",
+    "capture_date": "2026-12-06",
+    "sha256": "5a145e0952491373a3d83c1b14549b8c485fb92da671f3d10bbed0d3ebb03259",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/6-alerting/2-faults/prometheus-alerts-live.png",
+    "kind": "Deployed UI screenshot",
+    "source": "Prometheus workshop rule status",
+    "capture_date": "2026-12-06",
+    "sha256": "db4815ddb823ef61f86ca3fd2893be4cbaf002520c29aed60f3c0562570d0dde",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/6-alerting/1-autoscaler/error-metrics-live.png",
+    "kind": "AWS-rendered metric widget",
+    "source": "CloudWatch GetMetricWidgetImage",
+    "capture_date": "2026-12-06",
+    "sha256": "ae087d6479ec94c8e67302554ce465f4316cdec7124ff55e9ff244735781e747",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/5-query/1-live-queries/log-correlation-record.png",
+    "kind": "Rendered actual execution record",
+    "source": "Sanitized API observations in evidence/; not a Console screenshot",
+    "capture_date": "2026-12-06",
+    "sha256": "78999258e49fcab46c9f0e656fbc0c1a58290cfddc35f4bb5705a8bce7304520",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/5-query/2-archive/athena-record.png",
+    "kind": "Rendered actual execution record",
+    "source": "Sanitized API observations in evidence/; not a Console screenshot",
+    "capture_date": "2026-12-06",
+    "sha256": "7ff56a5c0c8bbcb7406194d168d2d534012cc83adfa5841b3b8e54a861e9b48c",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/7-tracing/xray-services-live.png",
+    "kind": "AWS Console screenshot",
+    "source": "CloudWatch/X-Ray service summary",
+    "capture_date": "2026-12-06",
+    "sha256": "4ded8e5c92f42a4834f0cab878fe59abe8fc4f6ba8b6e347e8e580501eb7fcbc",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/7-tracing/xray-trace-live.png",
+    "kind": "AWS Console screenshot",
+    "source": "X-Ray trace detail",
+    "capture_date": "2026-12-06",
+    "sha256": "974405d97e0506c23a25648ed7fa04b721f2fc15fc4b4b3f89ead50f24699fbb",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/4-metrics/1-cloudwatch/native-cpu-live.png",
+    "kind": "AWS-rendered metric widget",
+    "source": "CloudWatch GetMetricWidgetImage",
+    "capture_date": "2026-12-06",
+    "sha256": "7a9b66d77a969b6980857c6ce72ce95d4a8d2d6948058a6d4f10f51512a5bb35",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/4-metrics/2-prometheus/grafana-orders-live.png",
+    "kind": "Deployed UI screenshot",
+    "source": "Grafana querying EKS Prometheus",
+    "capture_date": "2026-12-06",
+    "sha256": "0caa96f1418c9c4bcb1f10a487e8b36928eee1b98386f33d33b030bc20472e92",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/4-metrics/2-prometheus/prometheus-targets-live.png",
+    "kind": "Deployed UI screenshot",
+    "source": "Prometheus target status",
+    "capture_date": "2026-12-06",
+    "sha256": "d25c8a9cff5043661328ac8c4702d51a4884fb66e392fb422d96c058f106125e",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/3-logging/log-groups-live.png",
+    "kind": "AWS Console screenshot",
+    "source": "CloudWatch log groups",
+    "capture_date": "2026-12-06",
+    "sha256": "420a1dde1d849e4783139c8b569fdebd18a41df073edfdeb481b5725739c5591",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  },
+  {
+    "path": "workshop/content/3-logging/1-control-plane/control-streams-live.png",
+    "kind": "AWS Console screenshot",
+    "source": "EKS control-plane log streams",
+    "capture_date": "2026-12-06",
+    "sha256": "f5995c6374eabe61af38431ebc4ed872b7197441bfbd5c9f44b793c7c416c3b7",
+    "redaction": "Account identifiers excluded by cropping or explicitly redacted; generated lab names/trace IDs may remain."
+  }
+]

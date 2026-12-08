@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/4-metrics/4-resource-api/">
+  <link rel="canonical" href="http://localhost:1393/4-metrics/4-resource-api/">
+  <title>4.4 Distinguish autoscaling resource metrics from monitoring · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/4-metrics/4-resource-api/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">4.4 Distinguish autoscaling resource metrics from monitoring</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" aria-current="page">4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/4-metrics/">4. Understand and collect metrics</a><span aria-hidden="true">/</span><span aria-current="page">4.4 Distinguish autoscaling resource metrics from monitoring</span></nav>
+    <article id="body-inner">
+      <h1>4.4 Distinguish autoscaling resource metrics from monitoring</h1>
+      <h2 id="why-a-working-grafana-panel-does-not-fix-hpa">Why a working Grafana panel does not fix HPA</h2>
+<p>Metrics Server pulls recent kubelet CPU/memory resource measurements over authenticated HTTPS and exposes the aggregated <code>metrics.k8s.io</code> API. HPA reads that API in its control loop; this is neither a Prometheus query nor a long-term metrics store. HPA and <code>kubectl top</code> consume that API. Prometheus stores monitoring samples behind its own query API; installing it does not automatically provide the HPA resource API. A Prometheus adapter/custom metric design is another architecture, not part of this lab&rsquo;s default HPA path.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kubectl get apiservice v1beta1.metrics.k8s.io
+</span></span><span style="display:flex;"><span>kubectl top pods -n orders
+</span></span><span style="display:flex;"><span>kubectl get --raw /apis/metrics.k8s.io/v1beta1/namespaces/orders/pods
+</span></span></code></pre></div><p>If the APIService is absent, that is an expected missing dependency on a new cluster. Resolve the compatible EKS Metrics Server add-on with <code>describe-addon-versions</code>, inspect its schema and install it once. Do not simultaneously install the add-on and a Helm copy. The workshop&rsquo;s <code>scripts/install-metrics-server.py</code> records the chosen version and waits for ACTIVE.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>.local/venv/bin/python scripts/install-metrics-server.py
+</span></span><span style="display:flex;"><span>kubectl top pods -n orders
+</span></span><span style="display:flex;"><span>kubectl apply -f labs/app/hpa.yaml
+</span></span><span style="display:flex;"><span>kubectl describe hpa orders-api -n orders
+</span></span></code></pre></div><p>Expected: numeric samples, a known CPU target and scaling bounded to 2–3 replicas. The Deployment sets CPU requests; HPA utilization is usage relative to requests. <code>&lt;unknown&gt;</code> is a collection/API/request-definition problem to diagnose, not proof of low load. The app does not generate sustained CPU work from ordinary low-rate requests, so do not claim that installing this HPA proves an actual scale-out.</p>
+<p>The <a href="https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/">Kubernetes resource metrics pipeline</a>
+ describes why this short-lived data feed is different from historical monitoring. For a transfer task, explain what must change if scaling on orders-per-second rather than CPU. Delete the optional HPA before fault experiments to keep replica behavior predictable.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/4-metrics/3-amp/"><span>Previous</span><small>4.3 Remote-write to Amazon Managed Service for Prometheus</small></a>
+          <a class="next" href="/5-query/"><span>Next</span><small>5. Query evidence and visualize the right signal</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

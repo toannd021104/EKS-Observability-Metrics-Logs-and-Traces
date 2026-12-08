@@ -1,0 +1,541 @@
+{
+  "fault": "SSM-scheduled kubelet stop, restart after 180 seconds",
+  "observations": [
+    {
+      "time": "2026-12-06T08:31:48.058930+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:32:00.238266+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:32:11.014986+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:32:21.792065+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "pending",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796545941.668,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:32:32.848908+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "pending",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796545952.715,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:32:43.495914+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "pending",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796545963.361,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:32:54.212278+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "pending",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796545974.081,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:33:04.904487+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "pending",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796545984.769,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:33:15.634151+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796545995.5,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:33:26.051266+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546005.923,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:33:36.911380+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546016.775,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:33:47.395882+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546027.259,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:33:58.085735+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546037.95,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:34:08.813123+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546048.676,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:34:19.607218+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546059.472,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:34:30.276212+00:00",
+      "ready": "Unknown",
+      "reason": "NodeStatusUnknown",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546070.141,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:34:47.036549+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546086.922,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:34:58.991903+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546098.857,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:35:10.348121+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "WorkshopNodeNotReady",
+            "alertstate": "firing",
+            "condition": "Ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.84.11.32:8080",
+            "job": "kube-state-metrics",
+            "namespace": "observability",
+            "node": "ip-10-84-11-113.ec2.internal",
+            "pod": "obs-kube-state-metrics-5d8467758c-cmqt4",
+            "service": "obs-kube-state-metrics",
+            "severity": "critical",
+            "status": "true"
+          },
+          "value": [
+            1796546110.211,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-06T08:35:20.981658+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:35:31.907966+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:35:42.663378+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:35:53.467369+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:36:04.158236+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:36:14.910576+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:36:25.587259+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:36:36.216882+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    },
+    {
+      "time": "2026-12-06T08:36:46.941831+00:00",
+      "ready": "True",
+      "reason": "KubeletReady",
+      "alert_samples": []
+    }
+  ]
+}

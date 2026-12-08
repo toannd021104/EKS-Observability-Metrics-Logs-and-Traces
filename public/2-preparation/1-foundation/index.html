@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/2-preparation/1-foundation/">
+  <link rel="canonical" href="http://localhost:1393/2-preparation/1-foundation/">
+  <title>2.1 Provision a bounded EKS foundation · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/2-preparation/1-foundation/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">2.1 Provision a bounded EKS foundation</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" aria-current="page">2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/2-preparation/">2. Establish the environment</a><span aria-hidden="true">/</span><span aria-current="page">2.1 Provision a bounded EKS foundation</span></nav>
+    <article id="body-inner">
+      <h1>2.1 Provision a bounded EKS foundation</h1>
+      <h2 id="why-a-known-starting-point-matters">Why a known starting point matters</h2>
+<p>A production cluster can have pre-existing DaemonSets, admission policies and telemetry routes. This lab provisions its own VPC and cluster so a collection failure can be traced to known configuration. It creates no public application load balancer or public Grafana endpoint.</p>
+<p>From the repository root, set the Terraform inputs using your public IP. Inspect the resulting file before continuing:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span><span style="color:#0086b3">export</span> <span style="color:#008080">OPERATOR_IP</span><span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">$(</span>curl -fsS https://checkip.amazonaws.com<span style="color:#000;font-weight:bold">)</span>
+</span></span><span style="display:flex;"><span>.local/venv/bin/python scripts/write-vars.py <span style="color:#d14">&#34;</span><span style="color:#008080">$OPERATOR_IP</span><span style="color:#d14">/32&#34;</span>
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/foundation init
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/foundation plan -var-file<span style="color:#000;font-weight:bold">=</span>../../.local/foundation.tfvars.json -out<span style="color:#000;font-weight:bold">=</span>../../.local/foundation.tfplan
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/foundation apply ../../.local/foundation.tfplan
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/foundation output -json &gt; .local/outputs.json
+</span></span><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span>aws eks update-kubeconfig --name <span style="color:#d14">&#34;</span><span style="color:#008080">$CLUSTER_NAME</span><span style="color:#d14">&#34;</span> --kubeconfig <span style="color:#d14">&#34;</span><span style="color:#008080">$KUBECONFIG</span><span style="color:#d14">&#34;</span>
+</span></span><span style="display:flex;"><span>kubectl <span style="color:#0086b3">wait</span> --for<span style="color:#000;font-weight:bold">=</span><span style="color:#008080">condition</span><span style="color:#000;font-weight:bold">=</span>Ready nodes --all --timeout<span style="color:#000;font-weight:bold">=</span>600s
+</span></span><span style="display:flex;"><span>kubectl get nodes -o wide
+</span></span></code></pre></div><p>Expected: two Ready AL2023 workers and a usable private node network. The five control-plane logging types are already enabled by Terraform, and the five workshop log groups have seven-day retention and the workshop KMS key. The CLI lesson later shows how to inspect and change logging for a cluster where it was initially disabled; do not create a second cluster.</p>
+<p><code>write-vars.py</code> defaults AMP and SSM node experimentation off. Enable them explicitly in <code>.local/foundation.tfvars.json</code> if following those optional modules, then plan/apply the update and refresh outputs. Terraform ignores desired-size drift so a real autoscaler can adjust within the configured 2–3 range.</p>
+<p>The EKS cluster creator has bootstrap administrator access for this lab. This is broader than a production learner identity. No broad CloudWatch permission is attached to application Pods.</p>
+<h2 id="verify-the-provisioning-not-just-the-terraform-exit-code">Verify the provisioning, not just the Terraform exit code</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>aws eks describe-cluster --name <span style="color:#d14">&#34;</span><span style="color:#008080">$CLUSTER_NAME</span><span style="color:#d14">&#34;</span> --query <span style="color:#d14">&#39;cluster.{status:status,version:version,logging:logging.clusterLogging}&#39;</span>
+</span></span><span style="display:flex;"><span>kubectl get pods -n kube-system
+</span></span><span style="display:flex;"><span>aws logs describe-log-groups --log-group-name-prefix <span style="color:#d14">&#34;/aws/eks/</span><span style="color:#008080">$CLUSTER_NAME</span><span style="color:#d14">/&#34;</span>
+</span></span></code></pre></div><p>Expected: ACTIVE, the requested version, all five log types enabled, CoreDNS and node networking ready. A Ready node without functional DNS will not support the application baseline. If a quota or permission error interrupted apply, inspect state and the failing resource before retrying; do not switch names to hide partial resources.</p>
+<p>See <a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions-standard.html">supported EKS versions</a>
+ and <a href="https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html">control-plane delivery</a>
+. Continue only after the cluster and node observations agree.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/2-preparation/"><span>Previous</span><small>2. Establish the environment</small></a>
+          <a class="next" href="/2-preparation/2-baseline/"><span>Next</span><small>2.2 Establish the two-hop business baseline</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

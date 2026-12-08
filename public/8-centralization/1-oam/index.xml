@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>8.1 Share regional access through OAM on Amazon EKS Logging, Monitoring &amp; Observability</title>
+    <link>http://localhost:1393/8-centralization/1-oam/</link>
+    <description>Recent content in 8.1 Share regional access through OAM on Amazon EKS Logging, Monitoring &amp; Observability</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <atom:link href="http://localhost:1393/8-centralization/1-oam/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

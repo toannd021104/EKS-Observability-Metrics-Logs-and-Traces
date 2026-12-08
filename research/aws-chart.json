@@ -1,0 +1,36 @@
+{
+  "apiVersion": "v1",
+  "appVersion": "3.2.1",
+  "created": "2026-12-03T22:59:10.429683655Z",
+  "description": "A Helm chart to deploy aws-for-fluent-bit project",
+  "digest": "4c87d2317600fe1bc865dcc11fdf76cc8aef2ca48cb9b4f956fb1bdd806f4b4f",
+  "home": "https://github.com/aws/eks-charts",
+  "icon": "https://raw.githubusercontent.com/aws/eks-charts/master/docs/logo/aws.png",
+  "keywords": [
+    "eks",
+    "fluentbit",
+    "fluent-bit",
+    "cloudwatch",
+    "firehose",
+    "kinesis"
+  ],
+  "maintainers": [
+    {
+      "name": "Wesley Pettit",
+      "url": "https://github.com/pettitwesley"
+    },
+    {
+      "email": "mforutan@users.noreply.github.com",
+      "name": "Mohammad Forutan",
+      "url": "https://github.com/mforutan"
+    }
+  ],
+  "name": "aws-for-fluent-bit",
+  "sources": [
+    "https://github.com/aws/eks-charts"
+  ],
+  "urls": [
+    "https://aws.github.io/eks-charts/aws-for-fluent-bit-0.2.1.tgz"
+  ],
+  "version": "0.2.1"
+}

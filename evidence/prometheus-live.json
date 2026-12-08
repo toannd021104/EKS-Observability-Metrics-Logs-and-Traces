@@ -1,0 +1,167 @@
+{
+  "targets": [
+    {
+      "job": "obs-alertmanager",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "obs-alertmanager",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "apiserver",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "apiserver",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "coredns",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "coredns",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "obs-grafana",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kube-state-metrics",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kubelet",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kubelet",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kubelet",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kubelet",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kubelet",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "kubelet",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "obs-operator",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "node-exporter",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "node-exporter",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "obs-prometheus",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "obs-prometheus",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "inventory",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "inventory",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "orders-api",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "orders-api",
+      "health": "up",
+      "lastError": ""
+    }
+  ],
+  "business_metric_query": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service": "inventory",
+            "status": "500"
+          },
+          "value": [
+            1796546196.849,
+            "37"
+          ]
+        },
+        {
+          "metric": {
+            "service": "inventory",
+            "status": "200"
+          },
+          "value": [
+            1796546196.849,
+            "211"
+          ]
+        },
+        {
+          "metric": {
+            "service": "orders-api",
+            "status": "200"
+          },
+          "value": [
+            1796546196.849,
+            "210"
+          ]
+        },
+        {
+          "metric": {
+            "service": "orders-api",
+            "status": "500"
+          },
+          "value": [
+            1796546196.849,
+            "91"
+          ]
+        }
+      ]
+    }
+  }
+}

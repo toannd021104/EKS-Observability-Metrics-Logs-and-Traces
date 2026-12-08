@@ -1,0 +1,75 @@
+fullnameOverride: obs
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+grafana:
+  enabled: true
+  service:
+    type: ClusterIP
+  persistence:
+    enabled: false
+  defaultDashboardsEnabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 768Mi
+  env:
+    GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+prometheus:
+  serviceAccount:
+    create: true
+    name: prometheus
+  prometheusSpec:
+    replicas: 1
+    retention: 2h
+    scrapeInterval: 30s
+    evaluationInterval: 30s
+    externalLabels:
+      cluster: CLUSTER_NAME_VALUE
+    serviceMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorNamespaceSelector: {}
+    serviceMonitorSelector:
+      matchLabels:
+        release: obs
+    resources:
+      requests:
+        cpu: 300m
+        memory: 768Mi
+      limits:
+        memory: 1536Mi
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    replicas: 1
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      receiver: local-observation
+      group_by:
+      - alertname
+      - namespace
+      group_wait: 15s
+      group_interval: 1m
+      repeat_interval: 1h
+      routes: []
+    receivers:
+    - name: local-observation
+    inhibit_rules: []
+nodeExporter:
+  enabled: true
+kubeStateMetrics:
+  enabled: true

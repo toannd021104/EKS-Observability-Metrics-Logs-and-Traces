@@ -1,0 +1,254 @@
+[
+  {
+    "id": "control-plane",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html",
+    "final_url": "https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html",
+    "claim": "Five log types; managed export and existing history limits",
+    "status": 200,
+    "characters": 9333,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "kube-logging",
+    "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+    "final_url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+    "claim": "CRI stdout; node file rotation; logging architecture",
+    "status": 200,
+    "characters": 17776,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "metrics-pipeline",
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/",
+    "final_url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/",
+    "claim": "Metrics Server and resource metrics API for HPA",
+    "status": 200,
+    "characters": 8299,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "kube-components",
+    "url": "https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/",
+    "final_url": "https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/",
+    "claim": "Kubelet, cAdvisor and component metrics",
+    "status": 200,
+    "characters": 14263,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "fluent-bit",
+    "url": "https://docs.fluentbit.io/manual/pipeline/filters/kubernetes",
+    "final_url": "https://docs.fluentbit.io/manual/data-pipeline/filters/kubernetes",
+    "claim": "Metadata enrichment and merge behavior",
+    "status": 200,
+    "characters": 43373,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "fb-buffer",
+    "url": "https://docs.fluentbit.io/manual/administration/buffering-and-storage",
+    "final_url": "https://docs.fluentbit.io/manual/data-pipeline/buffering",
+    "claim": "Memory and filesystem backpressure",
+    "status": 200,
+    "characters": 12944,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "container-insights",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-metrics-EKS.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-metrics-EKS.html",
+    "claim": "Metric names and dimensions",
+    "status": 200,
+    "characters": 11971,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "ci-install",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Observability-EKS-addon.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Observability-EKS-addon.html",
+    "claim": "Chart/add-on features and supported configuration",
+    "status": 200,
+    "characters": 56660,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "amp-remote",
+    "url": "https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-onboard-ingest-metrics-existing-Prometheus.html",
+    "final_url": "https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-onboard-ingest-metrics-existing-Prometheus.html",
+    "claim": "SigV4 remote_write and ingestion",
+    "status": 200,
+    "characters": 9016,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "oam",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html",
+    "claim": "Regional cross-account access and source ownership",
+    "status": 200,
+    "characters": 6423,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "centralization",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_Centralization.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_Centralization.html",
+    "claim": "Organization-wide log replication and new-data-only behavior",
+    "status": 200,
+    "characters": 30889,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "subscriptions",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html",
+    "claim": "Subscriptions, delivery, compression and recursion risks",
+    "status": 200,
+    "characters": 31253,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "firehose",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-cloudwatch-logs.html",
+    "final_url": "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-cloudwatch-logs.html",
+    "claim": "CloudWatch Logs envelope and Firehose behavior",
+    "status": 200,
+    "characters": 1679,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "logs-insights",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html",
+    "claim": "Logs Insights QL syntax",
+    "status": 200,
+    "characters": 10275,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "metric-filter",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+    "claim": "Log-derived metric limitations",
+    "status": 200,
+    "characters": 5976,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "metrics-insights",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage.html",
+    "claim": "Metrics Insights SQL syntax",
+    "status": 200,
+    "characters": 14136,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "anomaly",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html",
+    "claim": "Training and expected-band limits",
+    "status": 200,
+    "characters": 7411,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "composite",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html",
+    "claim": "Alarm rule semantics",
+    "status": 200,
+    "characters": 5540,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "events",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.html",
+    "claim": "Alarm-state change event delivery",
+    "status": 200,
+    "characters": 38179,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "ca",
+    "url": "https://docs.aws.amazon.com/eks/latest/best-practices/cas.html",
+    "final_url": "https://docs.aws.amazon.com/eks/latest/best-practices/cas.html",
+    "claim": "Version matching, ASG discovery and IAM",
+    "status": 200,
+    "characters": 26408,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "adot",
+    "url": "https://aws-otel.github.io/docs/getting-started/collector",
+    "final_url": "https://aws-otel.github.io/docs/getting-started/collector/",
+    "claim": "ADOT deployment and exporter pipelines",
+    "status": 200,
+    "characters": 1448,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "xray",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.html",
+    "final_url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.html",
+    "claim": "ADOT and X-Ray integration",
+    "status": 200,
+    "characters": 3466,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "irsa",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html",
+    "final_url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html",
+    "claim": "Web identity and node credential caveats",
+    "status": 200,
+    "characters": 6702,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "cw-kms",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html",
+    "final_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html",
+    "claim": "KMS key policy and encryption context",
+    "status": 200,
+    "characters": 16862,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "athena",
+    "url": "https://docs.aws.amazon.com/athena/latest/ug/json-serde.html",
+    "final_url": "https://docs.aws.amazon.com/athena/latest/ug/json-serde.html",
+    "claim": "JSON SerDe formats and newline record requirement",
+    "status": 200,
+    "characters": 2419,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "prom-alert",
+    "url": "https://prometheus.io/docs/alerting/latest/overview/",
+    "final_url": "https://prometheus.io/docs/alerting/latest/overview/",
+    "claim": "Rules, Alertmanager routing and state",
+    "status": 200,
+    "characters": 640,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "otel-python",
+    "url": "https://opentelemetry.io/docs/languages/python/instrumentation/",
+    "final_url": "https://opentelemetry.io/docs/languages/python/instrumentation/",
+    "claim": "Manual spans and context propagation",
+    "status": 200,
+    "characters": 14280,
+    "accessed": "2026-12-06"
+  },
+  {
+    "id": "eks-versions",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions-standard.html",
+    "final_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions-standard.html",
+    "claim": "Supported versions and release calendar",
+    "status": 200,
+    "characters": 14101,
+    "accessed": "2026-12-06"
+  }
+]

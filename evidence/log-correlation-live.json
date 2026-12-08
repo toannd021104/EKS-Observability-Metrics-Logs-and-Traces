@@ -1,0 +1,21 @@
+{
+  "query_status": "Complete",
+  "trace_id": "6b151a7d5dce933dc3013a86fbeed534",
+  "records": [
+    {
+      "@timestamp": "2026-12-06 08:19:09.497",
+      "data.service": "inventory",
+      "data.severity": "ERROR",
+      "data.trace_id": "6b151a7d5dce933dc3013a86fbeed534",
+      "data.message": "business request failed"
+    },
+    {
+      "@timestamp": "2026-12-06 08:19:09.501",
+      "data.service": "orders-api",
+      "data.severity": "ERROR",
+      "data.trace_id": "6b151a7d5dce933dc3013a86fbeed534",
+      "data.message": "business request failed"
+    }
+  ],
+  "scanned_bytes": 107253.0
+}

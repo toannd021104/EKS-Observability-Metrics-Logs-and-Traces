@@ -1,0 +1,129 @@
+{
+  "executed_at_utc": "2026-12-06T08:21:33.869634+00:00",
+  "environment": "authorized guru sandbox, us-east-1, EKS 1.35",
+  "stage": "native",
+  "checks": [
+    {
+      "check": "control-plane-types",
+      "passed": true,
+      "observation": [
+        "api",
+        "audit",
+        "authenticator",
+        "controllerManager",
+        "scheduler"
+      ]
+    },
+    {
+      "check": "workers-ready",
+      "passed": true,
+      "observation": {
+        "nodes": 2
+      }
+    },
+    {
+      "check": "log-ingestion-application",
+      "passed": true,
+      "observation": {
+        "records_returned": 100,
+        "window": "last 60 minutes",
+        "scope": "/aws/containerinsights/eks-observability-lab/application"
+      }
+    },
+    {
+      "check": "log-ingestion-dataplane",
+      "passed": true,
+      "observation": {
+        "records_returned": 100,
+        "window": "last 60 minutes",
+        "scope": "/aws/containerinsights/eks-observability-lab/dataplane"
+      }
+    },
+    {
+      "check": "log-ingestion-host",
+      "passed": true,
+      "observation": {
+        "records_returned": 100,
+        "window": "last 60 minutes",
+        "scope": "/aws/containerinsights/eks-observability-lab/host"
+      }
+    },
+    {
+      "check": "log-ingestion-performance",
+      "passed": true,
+      "observation": {
+        "records_returned": 100,
+        "window": "last 60 minutes",
+        "scope": "/aws/containerinsights/eks-observability-lab/performance"
+      }
+    },
+    {
+      "check": "control-plane-streams",
+      "passed": true,
+      "observation": {
+        "stream_names": [
+          "authenticator-31598edaea3caa6e0ac0bfb4bd921d1f",
+          "authenticator-8d01c9542335f7361f162f06d4e68885",
+          "cloud-controller-manager-31598edaea3caa6e0ac0bfb4bd921d1f",
+          "cloud-controller-manager-8d01c9542335f7361f162f06d4e68885",
+          "kube-apiserver-31598edaea3caa6e0ac0bfb4bd921d1f",
+          "kube-apiserver-8d01c9542335f7361f162f06d4e68885",
+          "kube-apiserver-audit-31598edaea3caa6e0ac0bfb4bd921d1f",
+          "kube-apiserver-audit-8d01c9542335f7361f162f06d4e68885",
+          "kube-controller-manager-31598edaea3caa6e0ac0bfb4bd921d1f",
+          "kube-controller-manager-8d01c9542335f7361f162f06d4e68885",
+          "kube-scheduler-31598edaea3caa6e0ac0bfb4bd921d1f",
+          "kube-scheduler-8d01c9542335f7361f162f06d4e68885"
+        ],
+        "required_type_streams_present": {
+          "api": true,
+          "audit": true,
+          "authenticator": true,
+          "controllerManager": true,
+          "scheduler": true
+        },
+        "assessment": "Type-presence check evaluated from the recorded stream names, not a new live query."
+      }
+    },
+    {
+      "check": "retention-encryption-application",
+      "passed": true,
+      "observation": {
+        "retention_days": 7,
+        "customer_managed_key_configured": true
+      }
+    },
+    {
+      "check": "retention-encryption-dataplane",
+      "passed": true,
+      "observation": {
+        "retention_days": 7,
+        "customer_managed_key_configured": true
+      }
+    },
+    {
+      "check": "retention-encryption-host",
+      "passed": true,
+      "observation": {
+        "retention_days": 7,
+        "customer_managed_key_configured": true
+      }
+    },
+    {
+      "check": "retention-encryption-performance",
+      "passed": true,
+      "observation": {
+        "retention_days": 7,
+        "customer_managed_key_configured": true
+      }
+    },
+    {
+      "check": "retention-encryption-cluster",
+      "passed": true,
+      "observation": {
+        "retention_days": 7,
+        "customer_managed_key_configured": true
+      }
+    }
+  ]
+}

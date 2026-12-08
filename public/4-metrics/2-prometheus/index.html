@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/4-metrics/2-prometheus/">
+  <link rel="canonical" href="http://localhost:1393/4-metrics/2-prometheus/">
+  <title>4.2 Switch to one Prometheus scraper and Grafana · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/4-metrics/2-prometheus/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">4.2 Switch to one Prometheus scraper and Grafana</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" aria-current="page">4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/4-metrics/">4. Understand and collect metrics</a><span aria-hidden="true">/</span><span aria-current="page">4.2 Switch to one Prometheus scraper and Grafana</span></nav>
+    <article id="body-inner">
+      <h1>4.2 Switch to one Prometheus scraper and Grafana</h1>
+      <h2 id="why-a-different-backend-changes-the-operating-model">Why a different backend changes the operating model</h2>
+<p>Prometheus pulls numeric samples from discovered targets and stores time series. kube-prometheus-stack supplies an operator, Prometheus, Alertmanager, kube-state-metrics, Node Exporter and Grafana. It is not merely a Grafana skin over CloudWatch. In EKS, managed scheduler/controller-manager/etcd metrics endpoints are not exposed like self-managed control-plane hosts; the supplied values disable those targets.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span>.local/venv/bin/python scripts/metrics-mode.py prometheus
+</span></span><span style="display:flex;"><span>kubectl get pods -n observability
+</span></span><span style="display:flex;"><span>kubectl get servicemonitors -A
+</span></span><span style="display:flex;"><span>kubectl get prometheus -n observability -o yaml
+</span></span><span style="display:flex;"><span>kubectl port-forward --address 127.0.0.1 -n observability svc/obs-prometheus 9090:9090
+</span></span></code></pre></div><p>The handoff removes the CW metric add-on first and preserves Fluent Bit. In Prometheus <strong>Status → Targets</strong>, inspect node, kubelet/cAdvisor, KSM and both application targets. A configured target is not necessarily UP. ServiceMonitors must match both the Prometheus selector and the Service labels/port name. This chart uses <code>release=obs</code>; the application monitor carries that label too.</p>
+<p>After generating business traffic, run:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-promql" data-lang="promql"><span style="display:flex;"><span><span style="color:#000;font-weight:bold">sum</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">by</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">(</span><span style="color:#008080">service</span>,<span style="color:#bbb"> </span><span style="color:#008080">status</span><span style="color:#000;font-weight:bold">)</span><span style="color:#bbb"> </span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">rate</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000;font-weight:bold">or</span><span style="color:#008080">ders_http_requests_total</span>[<span style="color:#d14">2m</span>]<span style="color:#000;font-weight:bold">))</span><span style="color:#bbb">
+</span></span></span></code></pre></div><p>The result needs two or more recent scrapes; no series may mean no matching target, no requests or too little range. <code>sum by(service)</code> prevents Pod replicas from appearing as separate business totals. Never add trace IDs as metric labels.</p>
+<p>In another terminal, expose Grafana locally:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kubectl port-forward --address 127.0.0.1 -n observability svc/obs-grafana 3000:80
+</span></span></code></pre></div><p>Retrieve the <strong>generated</strong> admin password from the <code>obs-grafana</code> Secret locally; do not paste it into reports or screenshots. The default username is admin. Import <code>labs/queries/grafana-orders.json</code> through <strong>Dashboards → New → Import</strong>, choose the local Prometheus data source if requested, then inspect request rate/error ratio/p95 duration. This dashboard&rsquo;s p95 uses histogram buckets and is an estimate.</p>
+<p>Prometheus/Grafana/Alertmanager storage is ephemeral in this lab, with a two-hour retention limit. A Pod replacement can lose local history. Production needs storage, HA, backup, query controls and upgrade ownership. Source: <a href="https://prometheus.io/docs/introduction/overview/">Prometheus overview</a>
+.</p>
+<h2 id="inspect-the-reference-execution">Inspect the reference execution</h2>
+<p><figure><a href="/4-metrics/2-prometheus/prometheus-targets-live.png"><img src="/4-metrics/2-prometheus/prometheus-targets-live.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Actual Prometheus target UI from the deployed EKS workload.</figcaption></figure>
+</p>
+<p><figure><a href="/4-metrics/2-prometheus/grafana-orders-live.png"><img src="/4-metrics/2-prometheus/grafana-orders-live.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Actual Grafana dashboard querying the deployed Prometheus. The interval includes controlled faults, not a production SLO measurement.</figcaption></figure>
+</p>
+<p>These observations were captured before teardown. Use your own resource names and current timestamps when repeating the lab.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/4-metrics/1-cloudwatch/"><span>Previous</span><small>4.1 Collect native metrics with Container Insights</small></a>
+          <a class="next" href="/4-metrics/3-amp/"><span>Next</span><small>4.3 Remote-write to Amazon Managed Service for Prometheus</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

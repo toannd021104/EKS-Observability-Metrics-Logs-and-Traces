@@ -1,0 +1,46 @@
+{
+  "status": "SUCCEEDED",
+  "bytes_scanned": 239203,
+  "rows": [
+    {
+      "Data": [
+        {
+          "VarCharValue": "source_account"
+        },
+        {
+          "VarCharValue": "service"
+        },
+        {
+          "VarCharValue": "distinct_events"
+        }
+      ]
+    },
+    {
+      "Data": [
+        {
+          "VarCharValue": "[source account redacted]"
+        },
+        {
+          "VarCharValue": "inventory"
+        },
+        {
+          "VarCharValue": "3"
+        }
+      ]
+    },
+    {
+      "Data": [
+        {
+          "VarCharValue": "[source account redacted]"
+        },
+        {
+          "VarCharValue": "orders-api"
+        },
+        {
+          "VarCharValue": "3"
+        }
+      ]
+    }
+  ],
+  "raw_object_decoded": true
+}

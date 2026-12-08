@@ -1,0 +1,15 @@
+{
+  "cw_metric_addon_absent_in_prometheus_mode": true,
+  "log_daemonsets": [
+    {
+      "name": "fluent-bit",
+      "desired": 2,
+      "ready": 2
+    }
+  ],
+  "adot_pipelines": [
+    "traces"
+  ],
+  "prometheus_replicas": 1,
+  "metrics_server_separate_resource_api": true
+}

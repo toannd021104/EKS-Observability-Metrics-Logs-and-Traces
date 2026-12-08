@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/6-alerting/2-faults/">
+  <link rel="canonical" href="http://localhost:1393/6-alerting/2-faults/">
+  <title>6.2 Diagnose application, Pod and node failures · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/6-alerting/2-faults/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">6.2 Diagnose application, Pod and node failures</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" aria-current="page">6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/6-alerting/">6. Turn observations into useful actions</a><span aria-hidden="true">/</span><span aria-current="page">6.2 Diagnose application, Pod and node failures</span></nav>
+    <article id="body-inner">
+      <h1>6.2 Diagnose application, Pod and node failures</h1>
+      <h2 id="compare-competing-explanations">Compare competing explanations</h2>
+<p>Start with a successful two-hop POST and enable Prometheus/AMP mode for the supplied Kubernetes-state rules. Keep the event watcher and Fluent Bit running. Generate one application failure with <code>POST /orders?fail=1</code>; this produces HTTP 500 while both Deployments can remain Ready. That is different from container unavailability.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span>kubectl apply -f .local/rendered/faults.yaml
+</span></span><span style="display:flex;"><span>kubectl get pods -n obs-faults -w
+</span></span></code></pre></div><p>The quota limits the separate fault namespace. <code>crash</code> exits with code 7; <code>oom</code> allocates more than its 48 MiB limit. Wait for actual state transitions before querying:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kubectl logs crash -n obs-faults --previous
+</span></span><span style="display:flex;"><span>kubectl get pod oom -n obs-faults -o <span style="color:#008080">jsonpath</span><span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#39;{.status.containerStatuses[0].lastState.terminated.reason}&#39;</span>
+</span></span><span style="display:flex;"><span>kubectl describe pod oom -n obs-faults
+</span></span></code></pre></div><p>Expected: repeated process exit/backoff for <code>crash</code>; <code>OOMKilled</code> plus restart for <code>oom</code>. A Pod can still show phase <code>Running</code> while a container is terminated or repeatedly restarting; inspect container state and readiness. Exit 137 alone is not conclusive evidence of memory pressure. Compare the termination reason, configured limit and container/node observations. Backoff is a restart delay, not the original cause.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First evidence</th>
+<th>Competing explanation to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 500, Pods Ready</td>
+<td>Same trace ID in API/inventory logs and spans</td>
+<td>Dependency failure rather than failed scheduling</td>
+</tr>
+<tr>
+<td>CrashLoopBackOff</td>
+<td>Previous log and termination code</td>
+<td>Process exit vs liveness failure vs OOM</td>
+</tr>
+<tr>
+<td>OOMKilled</td>
+<td>Last termination reason, restart increase, memory limit</td>
+<td>Container limit vs node-level pressure</td>
+</tr>
+<tr>
+<td>Pod Pending</td>
+<td>Events, requests, taints and placement</td>
+<td>Insufficient capacity vs unsatisfiable constraints</td>
+</tr>
+<tr>
+<td>Node NotReady/Unknown</td>
+<td>Node conditions, kubelet heartbeat/journal, SSM reachability</td>
+<td>Heartbeat loss vs actual host loss</td>
+</tr>
+<tr>
+<td>CPU/memory saturation</td>
+<td>Usage divided by explicitly chosen limit/capacity</td>
+<td>High requests/reservations are not actual usage</td>
+</tr>
+</tbody>
+</table>
+<p>The CrashLoop waiting-reason rule depends on a sampled state; brief transitions or interrupted kubelet reporting can prevent a long <code>for</code> window from holding. A separate <code>WorkshopRepeatedRestarts</code> rule checks restart increases and requires inspection of the termination cause. It detects repeated restarts, not proof that the reason field was always CrashLoopBackOff. The supplied Prometheus rules also include CPU/memory saturation but do not automatically create sustained load. Explain each rule&rsquo;s labels, denominator, missing series and evaluation window before treating a firing alarm as an incident.</p>
+<h2 id="optional-node-readiness-fault">Optional node readiness fault</h2>
+<p>This requires foundation <code>enable_ssm_node_lab=true</code>, an online SSM agent, at least two Ready workshop nodes and no unrelated workloads on the selected node. Select a real node name from <code>kubectl get nodes</code>:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>.local/venv/bin/python scripts/node-fault.py --node YOUR_WORKSHOP_NODE
+</span></span><span style="display:flex;"><span>.local/venv/bin/python scripts/node-fault.py --node YOUR_WORKSHOP_NODE --execute
+</span></span><span style="display:flex;"><span>kubectl get nodes -w
+</span></span></code></pre></div><p>The first command is a dry-run. The second uses SSM to schedule a systemd kubelet restart after 180 seconds <strong>before</strong> stopping kubelet. It stops no EC2 instance and performs no drain. Existing containers can continue while heartbeat reporting stops; Ready may become Unknown only after the node-monitor grace interval. Observe the transition, the rule window and eventual recovery. If SSM is offline, stop this exercise. If automatic recovery fails, use SSM <code>systemctl start kubelet</code>; do not terminate the instance as the first diagnostic action.</p>
+<p>Delete the fault namespace and repeat the successful business POST. Recovery requires restored node Ready and application functionality; an alarm resolving alone is insufficient.</p>
+<h2 id="inspect-the-reference-execution">Inspect the reference execution</h2>
+<p><figure><a href="/6-alerting/2-faults/pod-fault-record.png"><img src="/6-alerting/2-faults/pod-fault-record.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Actual Kubernetes termination observations, rendered as an execution record.</figcaption></figure>
+</p>
+<p><figure><a href="/6-alerting/2-faults/node-fault-record.png"><img src="/6-alerting/2-faults/node-fault-record.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Actual node-condition and Prometheus rule observations: heartbeat loss, pending/firing and recovery; this is not an EC2 stop.</figcaption></figure>
+</p>
+<p><figure><a href="/6-alerting/2-faults/prometheus-alerts-live.png"><img src="/6-alerting/2-faults/prometheus-alerts-live.png" alt="Reference execution" loading="lazy"></a><figcaption class="diagram-caption">Actual Prometheus alert UI. Evaluate current state and the timestamped report rather than expecting every rule to fire simultaneously.</figcaption></figure>
+</p>
+<p>These observations were captured before teardown. Use your own resource names and current timestamps when repeating the lab.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/6-alerting/1-autoscaler/"><span>Previous</span><small>6.1 Count autoscaler errors and prove the alarm path</small></a>
+          <a class="next" href="/6-alerting/3-automation/"><span>Next</span><small>6.3 Review anomaly detection, composites and automation</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

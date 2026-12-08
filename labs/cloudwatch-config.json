@@ -1,0 +1,26 @@
+{
+  "containerInsights": {
+    "enabled": true
+  },
+  "containerLogs": {
+    "enabled": false
+  },
+  "applicationSignals": {
+    "enabled": false
+  },
+  "otlp": {
+    "enabled": false
+  },
+  "otelPrometheusMonitor": {
+    "enabled": false
+  },
+  "otelContainerInsights": {
+    "enabled": false
+  },
+  "kubeStateMetrics": {
+    "enabled": false
+  },
+  "dcgmExporter": {
+    "enabled": false
+  }
+}

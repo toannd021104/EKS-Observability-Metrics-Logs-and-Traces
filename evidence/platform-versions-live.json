@@ -1,0 +1,12 @@
+{
+  "eks_minor": "1.35",
+  "node_ami_release": "1.35.9-20261119",
+  "ami_type": "AL2023_x86_64_STANDARD",
+  "instance_types": [
+    "t3.medium"
+  ],
+  "cloudwatch_addon_reference_version": "v8.0.1-eksbuild.1",
+  "adot_collector": "v0.51.0",
+  "prometheus_chart": "94.5.0",
+  "source_image_deployed_by_digest": true
+}

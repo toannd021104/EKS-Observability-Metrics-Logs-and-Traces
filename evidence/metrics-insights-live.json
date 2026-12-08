@@ -1,0 +1,17 @@
+{
+  "expression": "SELECT AVG(node_cpu_utilization) FROM SCHEMA(\"ContainerInsights\", ClusterName, InstanceId, NodeName) WHERE ClusterName = 'eks-observability-lab' GROUP BY NodeName",
+  "query_scope": "Retained measurements from the reference collection interval, queried after teardown",
+  "series": [
+    {
+      "label": "ip-10-84-10-145.ec2.internal",
+      "status": "Complete",
+      "datapoints": 3
+    },
+    {
+      "label": "ip-10-84-11-113.ec2.internal",
+      "status": "Complete",
+      "datapoints": 3
+    }
+  ],
+  "messages": []
+}

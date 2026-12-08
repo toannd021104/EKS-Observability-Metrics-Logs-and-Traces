@@ -1,0 +1,26 @@
+{
+  "all_nodes_ready": true,
+  "business_checks_after_faults": [
+    {
+      "http": 200,
+      "inventory_reserved": true
+    },
+    {
+      "http": 200,
+      "inventory_reserved": true
+    },
+    {
+      "http": 200,
+      "inventory_reserved": true
+    },
+    {
+      "http": 200,
+      "inventory_reserved": true
+    },
+    {
+      "http": 200,
+      "inventory_reserved": true
+    }
+  ],
+  "actual_deployment_stage": "final source values, before teardown"
+}

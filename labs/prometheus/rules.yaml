@@ -1,0 +1,61 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: workshop
+  namespace: observability
+  labels:
+    release: obs
+spec:
+  groups:
+  - name: workshop
+    rules:
+    - alert: WorkshopCrashLoop
+      expr: max by(namespace,pod,container) (kube_pod_container_status_waiting_reason{namespace="obs-faults",reason="CrashLoopBackOff"})
+        == 1
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: A fault-lab container is repeatedly failing
+    - alert: WorkshopOOM
+      expr: (max_over_time(kube_pod_container_status_last_terminated_reason{namespace="obs-faults",reason="OOMKilled"}[5m])
+        == 1) and on(namespace,pod,container) (increase(kube_pod_container_status_restarts_total{namespace="obs-faults"}[5m])
+        > 0)
+      for: 30s
+      labels:
+        severity: warning
+      annotations:
+        summary: A fault-lab container restarted after an observed OOM
+    - alert: WorkshopNodeNotReady
+      expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: A node is not reporting Ready; inspect cause before remediation
+    - alert: WorkshopCPU
+      expr: sum by(namespace,pod) (rate(container_cpu_usage_seconds_total{namespace="orders",container!="",container!="POD"}[2m]))
+        / sum by(namespace,pod) (kube_pod_container_resource_limits{namespace="orders",resource="cpu"})
+        > 0.8
+      for: 2m
+      labels:
+        severity: warning
+      annotations:
+        summary: Orders CPU usage is above 80 percent of configured CPU limits
+    - alert: WorkshopMemory
+      expr: sum by(namespace,pod) (container_memory_working_set_bytes{namespace="orders",container!="",container!="POD"})
+        / sum by(namespace,pod) (kube_pod_container_resource_limits{namespace="orders",resource="memory"})
+        > 0.85
+      for: 2m
+      labels:
+        severity: warning
+      annotations:
+        summary: Orders working set exceeds 85 percent of memory limits
+    - alert: WorkshopRepeatedRestarts
+      expr: sum by(namespace,pod,container) (increase(kube_pod_container_status_restarts_total{namespace="obs-faults"}[5m]))
+        > 1
+      for: 30s
+      labels:
+        severity: warning
+      annotations:
+        summary: A fault-lab container repeatedly restarted; inspect termination cause

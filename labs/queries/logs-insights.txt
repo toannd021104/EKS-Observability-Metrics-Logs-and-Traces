@@ -1,0 +1,4 @@
+fields @timestamp, data.service, data.route, data.severity, data.trace_id, kubernetes.pod_name
+| filter data.severity = "ERROR"
+| sort @timestamp desc
+| limit 50

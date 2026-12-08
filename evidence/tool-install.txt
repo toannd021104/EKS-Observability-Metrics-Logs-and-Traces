@@ -1,0 +1,2 @@
+Installed verified Hugo Extended 0.128.0 to .local/bin/hugo
+Installed kubectl 1.35.0 and Hugo Extended 0.128.0 under .local/bin.

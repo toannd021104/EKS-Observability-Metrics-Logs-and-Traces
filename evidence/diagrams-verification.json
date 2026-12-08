@@ -1,0 +1,42 @@
+[
+  {
+    "diagram": "overview",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "logging",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "metrics",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "access",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "central-storage",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "alerts",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "tracing",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  },
+  {
+    "diagram": "archive",
+    "outer_frame_ratio": 1.6175,
+    "edges_valid": true
+  }
+]

@@ -1,0 +1,2924 @@
+{
+  "overview": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS account \u2014 EKS observability",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "region",
+        "label": "AWS Region",
+        "box": [
+          45,
+          80,
+          1568,
+          900
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "vpc",
+        "label": "VPC",
+        "box": [
+          70,
+          145,
+          950,
+          775
+        ],
+        "parent": "region",
+        "kind": "vpc",
+        "icon": "vpc-corner.svg",
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "sa",
+        "label": "Private subnet A",
+        "box": [
+          95,
+          220,
+          900,
+          290
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "na",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          265,
+          850,
+          220
+        ],
+        "parent": "sa",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      },
+      {
+        "id": "sb",
+        "label": "Private subnet B",
+        "box": [
+          95,
+          550,
+          900,
+          340
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "nb",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          595,
+          850,
+          265
+        ],
+        "parent": "sb",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "api",
+        "label": "API Pod\n1 of 2 replicas",
+        "at": [
+          210,
+          365
+        ],
+        "icon": "pod.svg",
+        "parent": "na",
+        "kind": "pod"
+      },
+      {
+        "id": "fa",
+        "label": "Fluent Bit\nDaemonSet Pod",
+        "at": [
+          420,
+          365
+        ],
+        "icon": "pod.svg",
+        "parent": "na",
+        "kind": "pod"
+      },
+      {
+        "id": "ca",
+        "label": "CloudWatch agent\nnative mode only",
+        "at": [
+          640,
+          365
+        ],
+        "icon": "pod.svg",
+        "parent": "na",
+        "kind": "pod"
+      },
+      {
+        "id": "pr",
+        "label": "Prometheus Pod\nlocal TSDB",
+        "at": [
+          850,
+          365
+        ],
+        "icon": "prom.svg",
+        "parent": "na",
+        "kind": "pod"
+      },
+      {
+        "id": "inv",
+        "label": "Inventory Pod\n1 of 2 replicas",
+        "at": [
+          210,
+          705
+        ],
+        "icon": "pod.svg",
+        "parent": "nb",
+        "kind": "pod"
+      },
+      {
+        "id": "fb",
+        "label": "Fluent Bit\nDaemonSet Pod",
+        "at": [
+          420,
+          705
+        ],
+        "icon": "pod.svg",
+        "parent": "nb",
+        "kind": "pod"
+      },
+      {
+        "id": "cb",
+        "label": "CloudWatch agent\nnative mode only",
+        "at": [
+          640,
+          705
+        ],
+        "icon": "pod.svg",
+        "parent": "nb",
+        "kind": "pod"
+      },
+      {
+        "id": "ad",
+        "label": "ADOT Pod\ntraces only",
+        "at": [
+          850,
+          705
+        ],
+        "icon": "adot.svg",
+        "parent": "nb",
+        "kind": "pod"
+      },
+      {
+        "id": "cp",
+        "label": "EKS managed control plane",
+        "at": [
+          1350,
+          170
+        ],
+        "icon": "eks.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "logs",
+        "label": "CloudWatch Logs",
+        "at": [
+          1350,
+          350
+        ],
+        "icon": "logs.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "cw",
+        "label": "CloudWatch metrics",
+        "at": [
+          1350,
+          530
+        ],
+        "icon": "cw.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "amp",
+        "label": "AMP (optional)",
+        "at": [
+          1350,
+          710
+        ],
+        "icon": "prom.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "xr",
+        "label": "AWS X-Ray",
+        "at": [
+          1350,
+          870
+        ],
+        "icon": "xray.svg",
+        "parent": "region",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "api",
+        "to": "inv",
+        "label": "HTTP :8080 / W3C context",
+        "labelAt": [
+          285,
+          545
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            290,
+            365
+          ],
+          [
+            290,
+            705
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fa",
+        "to": "logs",
+        "label": "Container / host logs",
+        "labelAt": [
+          1110,
+          295
+        ],
+        "fromPort": "n",
+        "toPort": "w",
+        "via": [
+          [
+            420,
+            310
+          ],
+          [
+            1050,
+            310
+          ],
+          [
+            1050,
+            350
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fb",
+        "to": "logs",
+        "label": "Logs",
+        "labelAt": [
+          1050,
+          610
+        ],
+        "fromPort": "n",
+        "toPort": "w",
+        "via": [
+          [
+            420,
+            645
+          ],
+          [
+            1100,
+            645
+          ],
+          [
+            1100,
+            350
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "ca",
+        "to": "cw",
+        "label": "Native mode metrics",
+        "labelAt": [
+          1120,
+          490
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            730,
+            365
+          ],
+          [
+            730,
+            485
+          ],
+          [
+            1190,
+            485
+          ],
+          [
+            1190,
+            530
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "cb",
+        "to": "cw",
+        "label": "Native mode",
+        "labelAt": [
+          1170,
+          800
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            730,
+            705
+          ],
+          [
+            730,
+            815
+          ],
+          [
+            1230,
+            815
+          ],
+          [
+            1230,
+            530
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "pr",
+        "to": "amp",
+        "label": "AMP mode: SigV4 remote_write",
+        "labelAt": [
+          1110,
+          580
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            1140,
+            365
+          ],
+          [
+            1140,
+            710
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "ad",
+        "to": "xr",
+        "label": "OTLP \u2192 X-Ray export",
+        "labelAt": [
+          1110,
+          850
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            1060,
+            705
+          ],
+          [
+            1060,
+            870
+          ]
+        ],
+        "color": "#8050aa",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "cp",
+        "to": "logs",
+        "label": "Managed control plane logs",
+        "labelAt": [
+          1475,
+          265
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            1530,
+            170
+          ],
+          [
+            1530,
+            350
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "Placement is illustrative; other replicas / Grafana / kube-state-metrics omitted. Native and Prometheus modes are alternatives.",
+        "at": [
+          829,
+          970
+        ]
+      },
+      {
+        "text": "Solid = telemetry / HTTP; crossings without a dot are separate paths. AMP extends Prometheus storage; ADOT is trace-only.",
+        "at": [
+          829,
+          998
+        ]
+      }
+    ]
+  },
+  "logging": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS account \u2014 log collection",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "region",
+        "label": "AWS Region",
+        "box": [
+          45,
+          80,
+          1568,
+          900
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "vpc",
+        "label": "VPC",
+        "box": [
+          70,
+          145,
+          850,
+          775
+        ],
+        "parent": "region",
+        "kind": "vpc",
+        "icon": "vpc-corner.svg",
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "sub",
+        "label": "Private subnet",
+        "box": [
+          95,
+          220,
+          800,
+          660
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "node",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          285,
+          750,
+          550
+        ],
+        "parent": "sub",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "label": "Application Pod",
+        "at": [
+          245,
+          410
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "cri",
+        "label": "Host: CRI log files\n/var/log/containers",
+        "at": [
+          560,
+          410
+        ],
+        "icon": "file.svg",
+        "parent": "node",
+        "kind": "resource"
+      },
+      {
+        "id": "journal",
+        "label": "Host: systemd journal\nkubelet / runtime / kernel",
+        "at": [
+          245,
+          660
+        ],
+        "icon": "file.svg",
+        "parent": "node",
+        "kind": "resource"
+      },
+      {
+        "id": "fb",
+        "label": "Fluent Bit Pod\ntail + systemd inputs",
+        "at": [
+          560,
+          660
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "cp",
+        "label": "EKS managed control plane\nAPI / audit / authenticator\ncontroller manager / scheduler",
+        "at": [
+          1280,
+          220
+        ],
+        "icon": "eks.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "cw",
+        "label": "CloudWatch Logs\ncontrol plane + application\nhost + dataplane groups",
+        "at": [
+          1280,
+          640
+        ],
+        "icon": "logs.svg",
+        "parent": "region",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "cri",
+        "label": "stdout / stderr",
+        "labelAt": [
+          400,
+          395
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "cri",
+        "to": "fb",
+        "label": "tail CRI records",
+        "labelAt": [
+          740,
+          535
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            750,
+            410
+          ],
+          [
+            750,
+            660
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "journal",
+        "to": "fb",
+        "label": "Read host journal",
+        "labelAt": [
+          400,
+          645
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fb",
+        "to": "cw",
+        "label": "Enrich \u2192 filter \u2192 buffer \u2192 HTTPS :443",
+        "labelAt": [
+          1010,
+          600
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            990,
+            660
+          ],
+          [
+            990,
+            640
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "cp",
+        "to": "cw",
+        "label": "AWS-managed delivery",
+        "labelAt": [
+          1460,
+          450
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            1530,
+            220
+          ],
+          [
+            1530,
+            640
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fb",
+        "to": "cp",
+        "label": "Metadata lookup: Kubernetes API / HTTPS :443",
+        "labelAt": [
+          1000,
+          170
+        ],
+        "fromPort": "n",
+        "toPort": "w",
+        "via": [
+          [
+            560,
+            530
+          ],
+          [
+            820,
+            530
+          ],
+          [
+            820,
+            220
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "Host files and journal are outside Pods. Fluent Bit DaemonSet mounts host paths; log groups apply retention and KMS encryption.",
+        "at": [
+          829,
+          975
+        ]
+      }
+    ]
+  },
+  "metrics": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS account \u2014 Prometheus collection and HPA resource API",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "region",
+        "label": "AWS Region",
+        "box": [
+          45,
+          80,
+          1568,
+          900
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "vpc",
+        "label": "VPC",
+        "box": [
+          70,
+          145,
+          1000,
+          775
+        ],
+        "parent": "region",
+        "kind": "vpc",
+        "icon": "vpc-corner.svg",
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "sub",
+        "label": "Private subnet",
+        "box": [
+          95,
+          220,
+          950,
+          690
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "node",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          280,
+          900,
+          610
+        ],
+        "parent": "sub",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "kl",
+        "label": "Host: kubelet / cAdvisor",
+        "at": [
+          235,
+          405
+        ],
+        "icon": "kubelet.svg",
+        "parent": "node",
+        "kind": "resource"
+      },
+      {
+        "id": "ms",
+        "label": "Metrics Server Pod",
+        "at": [
+          550,
+          405
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "ksm",
+        "label": "kube-state-metrics Pod",
+        "at": [
+          235,
+          610
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "ne",
+        "label": "Node Exporter Pod",
+        "at": [
+          535,
+          610
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "prom",
+        "label": "Prometheus Pod\nlocal TSDB",
+        "at": [
+          850,
+          610
+        ],
+        "icon": "prom.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "app",
+        "label": "Application Pod /metrics",
+        "at": [
+          235,
+          795
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "graf",
+        "label": "Grafana Pod",
+        "at": [
+          850,
+          795
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "hpa",
+        "label": "HPA controller\nEKS managed control plane",
+        "at": [
+          1360,
+          200
+        ],
+        "icon": "hpa.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "amp",
+        "label": "AMP workspace\noptional managed storage",
+        "at": [
+          1360,
+          460
+        ],
+        "icon": "prom.svg",
+        "parent": "region",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "kl",
+        "to": "ms",
+        "label": "Resource samples / :10250",
+        "labelAt": [
+          400,
+          385
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "ms",
+        "to": "hpa",
+        "label": "metrics.k8s.io (aggregated API)",
+        "labelAt": [
+          1030,
+          360
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            1140,
+            405
+          ],
+          [
+            1140,
+            200
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "kl",
+        "to": "prom",
+        "label": "Scrape kubelet / cAdvisor",
+        "labelAt": [
+          660,
+          335
+        ],
+        "fromPort": "n",
+        "toPort": "n",
+        "via": [
+          [
+            235,
+            340
+          ],
+          [
+            850,
+            340
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "ksm",
+        "to": "prom",
+        "label": "Kubernetes object state / :8080",
+        "labelAt": [
+          540,
+          520
+        ],
+        "fromPort": "n",
+        "toPort": "n",
+        "via": [
+          [
+            235,
+            540
+          ],
+          [
+            850,
+            540
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "ne",
+        "to": "prom",
+        "label": "Host metrics / :9100",
+        "labelAt": [
+          695,
+          595
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "app",
+        "to": "prom",
+        "label": "Application metrics",
+        "labelAt": [
+          490,
+          720
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            355,
+            795
+          ],
+          [
+            355,
+            725
+          ],
+          [
+            735,
+            725
+          ],
+          [
+            735,
+            610
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "graf",
+        "to": "prom",
+        "label": "PromQL request / :9090",
+        "labelAt": [
+          980,
+          750
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            980,
+            795
+          ],
+          [
+            980,
+            610
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": true
+      },
+      {
+        "from": "prom",
+        "to": "amp",
+        "label": "SigV4 remote_write / :443",
+        "labelAt": [
+          1160,
+          560
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            1120,
+            610
+          ],
+          [
+            1120,
+            460
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "Orange arrows show sample movement; scrapes are receiver-initiated. HPA resource metrics are separate from monitoring storage.",
+        "at": [
+          829,
+          965
+        ]
+      },
+      {
+        "text": "Illustrative placement. Native CloudWatch agent path is in the overview; do not run duplicate infrastructure scrapers.",
+        "at": [
+          829,
+          995
+        ]
+      }
+    ]
+  },
+  "tracing": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS account \u2014 application requests and distributed traces",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "region",
+        "label": "AWS Region",
+        "box": [
+          45,
+          80,
+          1568,
+          900
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "vpc",
+        "label": "VPC",
+        "box": [
+          70,
+          145,
+          950,
+          775
+        ],
+        "parent": "region",
+        "kind": "vpc",
+        "icon": "vpc-corner.svg",
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "sa",
+        "label": "Private subnet A",
+        "box": [
+          95,
+          215,
+          900,
+          290
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "na",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          265,
+          850,
+          215
+        ],
+        "parent": "sa",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      },
+      {
+        "id": "sb",
+        "label": "Private subnet B",
+        "box": [
+          95,
+          630,
+          900,
+          280
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "nb",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          675,
+          850,
+          210
+        ],
+        "parent": "sb",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "api",
+        "label": "API Pod (1 of 2)",
+        "at": [
+          260,
+          365
+        ],
+        "icon": "pod.svg",
+        "parent": "na",
+        "kind": "pod"
+      },
+      {
+        "id": "ad",
+        "label": "ADOT Collector Pod\ntrace pipeline only",
+        "at": [
+          800,
+          365
+        ],
+        "icon": "adot.svg",
+        "parent": "na",
+        "kind": "pod"
+      },
+      {
+        "id": "inv",
+        "label": "Inventory Pod (1 of 2)",
+        "at": [
+          260,
+          780
+        ],
+        "icon": "pod.svg",
+        "parent": "nb",
+        "kind": "pod"
+      },
+      {
+        "id": "svc",
+        "label": "inventory Service\nlogical ClusterIP :8080",
+        "at": [
+          610,
+          545
+        ],
+        "icon": "svc.svg",
+        "parent": "vpc",
+        "kind": "resource"
+      },
+      {
+        "id": "xr",
+        "label": "AWS X-Ray",
+        "at": [
+          1350,
+          650
+        ],
+        "icon": "xray.svg",
+        "parent": "region",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "api",
+        "to": "svc",
+        "label": "HTTP :8080 + W3C trace context",
+        "labelAt": [
+          445,
+          460
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            425,
+            365
+          ],
+          [
+            425,
+            545
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "svc",
+        "to": "inv",
+        "label": "Select a ready endpoint",
+        "labelAt": [
+          760,
+          735
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            700,
+            545
+          ],
+          [
+            700,
+            780
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "api",
+        "to": "ad",
+        "label": "OTLP / gRPC :4317",
+        "labelAt": [
+          540,
+          325
+        ],
+        "fromPort": "n",
+        "toPort": "w",
+        "via": [
+          [
+            260,
+            320
+          ],
+          [
+            730,
+            320
+          ],
+          [
+            730,
+            365
+          ]
+        ],
+        "color": "#8050aa",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "inv",
+        "to": "ad",
+        "label": "OTLP spans via adot Service",
+        "labelAt": [
+          885,
+          575
+        ],
+        "fromPort": "n",
+        "toPort": "e",
+        "via": [
+          [
+            260,
+            710
+          ],
+          [
+            930,
+            710
+          ],
+          [
+            930,
+            365
+          ]
+        ],
+        "color": "#8050aa",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "ad",
+        "to": "xr",
+        "label": "X-Ray exporter / HTTPS :443",
+        "labelAt": [
+          1120,
+          500
+        ],
+        "fromPort": "n",
+        "toPort": "w",
+        "via": [
+          [
+            800,
+            305
+          ],
+          [
+            1100,
+            305
+          ],
+          [
+            1100,
+            650
+          ]
+        ],
+        "color": "#8050aa",
+        "dashed": false,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "Gray = application requests; purple = spans. Services are logical API objects, not Pods. Scheduling is illustrative.",
+        "at": [
+          829,
+          965
+        ]
+      },
+      {
+        "text": "The lab uses plaintext OTLP inside the VPC; IAM / security groups do not encrypt this traffic.",
+        "at": [
+          829,
+          995
+        ]
+      }
+    ]
+  },
+  "alerts": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS account \u2014 log-derived alarm and automated observation",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "region",
+        "label": "AWS Region",
+        "box": [
+          45,
+          80,
+          1568,
+          900
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "vpc",
+        "label": "VPC",
+        "box": [
+          70,
+          145,
+          580,
+          775
+        ],
+        "parent": "region",
+        "kind": "vpc",
+        "icon": "vpc-corner.svg",
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "sub",
+        "label": "Private subnet",
+        "box": [
+          95,
+          220,
+          530,
+          660
+        ],
+        "parent": "vpc",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "node",
+        "label": "EKS worker node",
+        "box": [
+          120,
+          280,
+          480,
+          565
+        ],
+        "parent": "sub",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "auto",
+        "label": "Cluster Autoscaler Pod",
+        "at": [
+          255,
+          415
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "fb",
+        "label": "Fluent Bit Pod",
+        "at": [
+          450,
+          670
+        ],
+        "icon": "pod.svg",
+        "parent": "node",
+        "kind": "pod"
+      },
+      {
+        "id": "logs",
+        "label": "CloudWatch Logs",
+        "at": [
+          820,
+          300
+        ],
+        "icon": "logs.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "filter",
+        "label": "Metric filter",
+        "at": [
+          1120,
+          300
+        ],
+        "icon": "logs.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "metric",
+        "label": "Custom error metric",
+        "at": [
+          1450,
+          300
+        ],
+        "icon": "cw.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "alarm",
+        "label": "CloudWatch alarm",
+        "at": [
+          1450,
+          530
+        ],
+        "icon": "alarm.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "sns",
+        "label": "SNS notification",
+        "at": [
+          1450,
+          780
+        ],
+        "icon": "sns.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "eb",
+        "label": "EventBridge rule",
+        "at": [
+          1040,
+          530
+        ],
+        "icon": "eventbridge.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "lam",
+        "label": "Lambda: record state\nno remediation in this lab",
+        "at": [
+          1040,
+          780
+        ],
+        "icon": "lambda.svg",
+        "parent": "region",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "auto",
+        "to": "fb",
+        "label": "CRI stdout \u2192 tail",
+        "labelAt": [
+          410,
+          535
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            412,
+            415
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fb",
+        "to": "logs",
+        "label": "PutLogEvents / HTTPS",
+        "labelAt": [
+          710,
+          490
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            690,
+            670
+          ],
+          [
+            690,
+            300
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "logs",
+        "to": "filter",
+        "label": "Match error pattern",
+        "labelAt": [
+          970,
+          275
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "filter",
+        "to": "metric",
+        "label": "Emit metric",
+        "labelAt": [
+          1280,
+          275
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "metric",
+        "to": "alarm",
+        "label": "Evaluate threshold",
+        "labelAt": [
+          1510,
+          425
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            1550,
+            300
+          ],
+          [
+            1550,
+            530
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "alarm",
+        "to": "sns",
+        "label": "Alarm action",
+        "labelAt": [
+          1510,
+          680
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            1570,
+            530
+          ],
+          [
+            1570,
+            780
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "alarm",
+        "to": "eb",
+        "label": "Alarm state-change event",
+        "labelAt": [
+          1250,
+          510
+        ],
+        "fromPort": "w",
+        "toPort": "e",
+        "via": [],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "eb",
+        "to": "lam",
+        "label": "Invoke target",
+        "labelAt": [
+          1190,
+          660
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            1230,
+            530
+          ],
+          [
+            1230,
+            780
+          ]
+        ],
+        "color": "#bb6500",
+        "dashed": false,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "A metric filter emits matching samples; missing logs are not proof of health. Test nonmatching records and missing-data behavior.",
+        "at": [
+          829,
+          975
+        ]
+      }
+    ]
+  },
+  "access": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS Cloud \u2014 OAM shares access; telemetry stays in source accounts",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "a",
+        "label": "Source account A",
+        "box": [
+          65,
+          130,
+          475,
+          790
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "ar",
+        "label": "Same AWS Region",
+        "box": [
+          85,
+          190,
+          435,
+          700
+        ],
+        "parent": "a",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "b",
+        "label": "Source account B",
+        "box": [
+          570,
+          130,
+          475,
+          790
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "br",
+        "label": "Same AWS Region",
+        "box": [
+          590,
+          190,
+          435,
+          700
+        ],
+        "parent": "b",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "m",
+        "label": "Monitoring account",
+        "box": [
+          1080,
+          130,
+          475,
+          790
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "mr",
+        "label": "Same AWS Region",
+        "box": [
+          1100,
+          190,
+          435,
+          700
+        ],
+        "parent": "m",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "av",
+        "label": "VPC",
+        "box": [
+          105,
+          255,
+          395,
+          350
+        ],
+        "parent": "ar",
+        "kind": "vpc",
+        "icon": null,
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "as",
+        "label": "Private subnet",
+        "box": [
+          120,
+          300,
+          365,
+          280
+        ],
+        "parent": "av",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "an",
+        "label": "EKS worker node",
+        "box": [
+          135,
+          345,
+          335,
+          210
+        ],
+        "parent": "as",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      },
+      {
+        "id": "bv",
+        "label": "VPC",
+        "box": [
+          610,
+          255,
+          395,
+          350
+        ],
+        "parent": "br",
+        "kind": "vpc",
+        "icon": null,
+        "dashed": true,
+        "color": "#24834b"
+      },
+      {
+        "id": "bs",
+        "label": "Private subnet",
+        "box": [
+          625,
+          300,
+          365,
+          280
+        ],
+        "parent": "bv",
+        "kind": "subnet",
+        "icon": null,
+        "dashed": true,
+        "color": "#287da0"
+      },
+      {
+        "id": "bn",
+        "label": "EKS worker node",
+        "box": [
+          640,
+          345,
+          335,
+          210
+        ],
+        "parent": "bs",
+        "kind": "node",
+        "icon": "node.svg",
+        "dashed": false,
+        "color": "#627994"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ap",
+        "label": "Fluent Bit Pod",
+        "at": [
+          300,
+          445
+        ],
+        "icon": "pod.svg",
+        "parent": "an",
+        "kind": "pod"
+      },
+      {
+        "id": "astore",
+        "label": "CloudWatch Logs",
+        "at": [
+          210,
+          735
+        ],
+        "icon": "logs.svg",
+        "parent": "ar",
+        "kind": "resource"
+      },
+      {
+        "id": "alink",
+        "label": "OAM source link",
+        "at": [
+          420,
+          735
+        ],
+        "icon": "oam.svg",
+        "parent": "ar",
+        "kind": "resource"
+      },
+      {
+        "id": "bp",
+        "label": "CloudWatch agent Pod",
+        "at": [
+          805,
+          445
+        ],
+        "icon": "pod.svg",
+        "parent": "bn",
+        "kind": "pod"
+      },
+      {
+        "id": "bstore",
+        "label": "CloudWatch metrics",
+        "at": [
+          715,
+          735
+        ],
+        "icon": "cw.svg",
+        "parent": "br",
+        "kind": "resource"
+      },
+      {
+        "id": "blink",
+        "label": "OAM source link",
+        "at": [
+          925,
+          735
+        ],
+        "icon": "oam.svg",
+        "parent": "br",
+        "kind": "resource"
+      },
+      {
+        "id": "sink",
+        "label": "OAM monitoring sink",
+        "at": [
+          1315,
+          440
+        ],
+        "icon": "oam.svg",
+        "parent": "mr",
+        "kind": "resource"
+      },
+      {
+        "id": "view",
+        "label": "CloudWatch console / API\nauthorized monitoring user",
+        "at": [
+          1315,
+          735
+        ],
+        "icon": "cw.svg",
+        "parent": "mr",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ap",
+        "to": "astore",
+        "label": "Ingest :443",
+        "labelAt": [
+          195,
+          630
+        ],
+        "fromPort": "w",
+        "toPort": "n",
+        "via": [
+          [
+            210,
+            445
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "astore",
+        "to": "alink",
+        "label": "Share access",
+        "labelAt": [
+          315,
+          715
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "bp",
+        "to": "bstore",
+        "label": "Ingest :443",
+        "labelAt": [
+          700,
+          630
+        ],
+        "fromPort": "w",
+        "toPort": "n",
+        "via": [
+          [
+            715,
+            445
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "bstore",
+        "to": "blink",
+        "label": "Share access",
+        "labelAt": [
+          820,
+          715
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "alink",
+        "to": "sink",
+        "label": "Same-Region link \u2192 sink association",
+        "labelAt": [
+          850,
+          100
+        ],
+        "fromPort": "e",
+        "toPort": "n",
+        "via": [
+          [
+            555,
+            735
+          ],
+          [
+            555,
+            100
+          ],
+          [
+            1315,
+            100
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "blink",
+        "to": "sink",
+        "label": "Link association",
+        "labelAt": [
+          1130,
+          600
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            1060,
+            735
+          ],
+          [
+            1060,
+            440
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "view",
+        "to": "sink",
+        "label": "Authorized cross-account view",
+        "labelAt": [
+          1465,
+          595
+        ],
+        "fromPort": "e",
+        "toPort": "e",
+        "via": [
+          [
+            1500,
+            735
+          ],
+          [
+            1500,
+            440
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      }
+    ],
+    "notes": [
+      {
+        "text": "Solid = ingestion. Dashed = access / configuration association, not data transfer through OAM. Same Region; no replicated copy.",
+        "at": [
+          829,
+          975
+        ]
+      }
+    ]
+  },
+  "central-storage": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "AWS Cloud \u2014 log replication and alternative streaming path",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "a",
+        "label": "Source account A",
+        "box": [
+          60,
+          150,
+          490,
+          300
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "ar",
+        "label": "Source Region",
+        "box": [
+          85,
+          210,
+          440,
+          215
+        ],
+        "parent": "a",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "b",
+        "label": "Source account B",
+        "box": [
+          60,
+          550,
+          490,
+          300
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "br",
+        "label": "Source Region",
+        "box": [
+          85,
+          610,
+          440,
+          215
+        ],
+        "parent": "b",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "dest",
+        "label": "Destination account",
+        "box": [
+          1090,
+          150,
+          500,
+          760
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "dr",
+        "label": "Destination Region",
+        "box": [
+          1115,
+          215,
+          450,
+          665
+        ],
+        "parent": "dest",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "org",
+        "label": "Organization administrator",
+        "box": [
+          700,
+          150,
+          320,
+          200
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "alogs",
+        "label": "CloudWatch Logs",
+        "at": [
+          300,
+          305
+        ],
+        "icon": "logs.svg",
+        "parent": "ar",
+        "kind": "resource"
+      },
+      {
+        "id": "blogs",
+        "label": "CloudWatch Logs",
+        "at": [
+          300,
+          705
+        ],
+        "icon": "logs.svg",
+        "parent": "br",
+        "kind": "resource"
+      },
+      {
+        "id": "central",
+        "label": "Centralized CloudWatch Logs",
+        "at": [
+          1340,
+          425
+        ],
+        "icon": "logs.svg",
+        "parent": "dr",
+        "kind": "resource"
+      },
+      {
+        "id": "fire",
+        "label": "Firehose",
+        "at": [
+          1220,
+          735
+        ],
+        "icon": "firehose.svg",
+        "parent": "dr",
+        "kind": "resource"
+      },
+      {
+        "id": "s3",
+        "label": "S3 archive",
+        "at": [
+          1460,
+          735
+        ],
+        "icon": "s3.svg",
+        "parent": "dr",
+        "kind": "resource"
+      },
+      {
+        "id": "rule",
+        "label": "Log centralization rule",
+        "at": [
+          860,
+          245
+        ],
+        "icon": "oam.svg",
+        "parent": "org",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "alogs",
+        "to": "central",
+        "label": "Managed log replication",
+        "labelAt": [
+          830,
+          405
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            640,
+            305
+          ],
+          [
+            640,
+            425
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "blogs",
+        "to": "central",
+        "label": "Managed log replication",
+        "labelAt": [
+          850,
+          525
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            620,
+            705
+          ],
+          [
+            620,
+            500
+          ],
+          [
+            1260,
+            500
+          ],
+          [
+            1260,
+            425
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "rule",
+        "to": "alogs",
+        "label": "Source selection",
+        "labelAt": [
+          650,
+          220
+        ],
+        "fromPort": "w",
+        "toPort": "n",
+        "via": [
+          [
+            610,
+            245
+          ],
+          [
+            610,
+            255
+          ],
+          [
+            300,
+            255
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "rule",
+        "to": "central",
+        "label": "Rule configures destination",
+        "labelAt": [
+          1100,
+          300
+        ],
+        "fromPort": "e",
+        "toPort": "n",
+        "via": [
+          [
+            1030,
+            245
+          ],
+          [
+            1030,
+            365
+          ],
+          [
+            1340,
+            365
+          ]
+        ],
+        "color": "#64748b",
+        "dashed": true,
+        "arrow": false
+      },
+      {
+        "from": "alogs",
+        "to": "fire",
+        "label": "Alternative: subscription \u2192 delivery stream",
+        "labelAt": [
+          820,
+          790
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [
+          [
+            590,
+            305
+          ],
+          [
+            590,
+            735
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fire",
+        "to": "s3",
+        "label": "Buffered objects",
+        "labelAt": [
+          1340,
+          715
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "Centralization rule is configuration, not a telemetry hop. Streaming is an alternative path; review organization, Region and IAM support.",
+        "at": [
+          829,
+          965
+        ]
+      },
+      {
+        "text": "Privileged multi-account extension: not executed in the reference sandbox. OpenSearch / Kinesis variants are discussed in the lesson.",
+        "at": [
+          829,
+          995
+        ]
+      }
+    ]
+  },
+  "archive": {
+    "size": [
+      1658,
+      1040
+    ],
+    "groups": [
+      {
+        "id": "frame",
+        "label": "CloudWatch archive \u2014 AWS storage and a separate local curation step",
+        "box": [
+          20,
+          20,
+          1618,
+          1000
+        ],
+        "parent": "1",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "account",
+        "label": "AWS account",
+        "box": [
+          55,
+          115,
+          1540,
+          590
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": "account-corner.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "region",
+        "label": "AWS Region",
+        "box": [
+          80,
+          175,
+          1490,
+          500
+        ],
+        "parent": "account",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "bucket",
+        "label": "One S3 bucket / separate prefixes",
+        "box": [
+          975,
+          245,
+          470,
+          390
+        ],
+        "parent": "region",
+        "kind": null,
+        "icon": "s3.svg",
+        "dashed": false,
+        "color": "#64748b"
+      },
+      {
+        "id": "local",
+        "label": "Learner workstation \u2014 outside AWS account",
+        "box": [
+          120,
+          790,
+          610,
+          175
+        ],
+        "parent": "frame",
+        "kind": null,
+        "icon": null,
+        "dashed": false,
+        "color": "#64748b"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "logs",
+        "label": "CloudWatch Logs",
+        "at": [
+          260,
+          345
+        ],
+        "icon": "logs.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "fire",
+        "label": "Firehose",
+        "at": [
+          650,
+          345
+        ],
+        "icon": "firehose.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "raw",
+        "label": "raw/ prefix\ngzip CloudWatch envelopes",
+        "at": [
+          1210,
+          345
+        ],
+        "icon": "file.svg",
+        "parent": "bucket",
+        "kind": "resource"
+      },
+      {
+        "id": "curated",
+        "label": "curated/ prefix\nNDJSON records",
+        "at": [
+          1210,
+          540
+        ],
+        "icon": "file.svg",
+        "parent": "bucket",
+        "kind": "resource"
+      },
+      {
+        "id": "ath",
+        "label": "Athena + Glue table",
+        "at": [
+          650,
+          540
+        ],
+        "icon": "athena.svg",
+        "parent": "region",
+        "kind": "resource"
+      },
+      {
+        "id": "decode",
+        "label": "Python decoder process\nnot a Kubernetes Pod",
+        "at": [
+          420,
+          850
+        ],
+        "icon": "file.svg",
+        "parent": "local",
+        "kind": "resource"
+      }
+    ],
+    "edges": [
+      {
+        "from": "logs",
+        "to": "fire",
+        "label": "Subscription delivery",
+        "labelAt": [
+          450,
+          325
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "fire",
+        "to": "raw",
+        "label": "Buffered compressed objects",
+        "labelAt": [
+          925,
+          325
+        ],
+        "fromPort": "e",
+        "toPort": "w",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "curated",
+        "to": "ath",
+        "label": "Query curated objects",
+        "labelAt": [
+          900,
+          520
+        ],
+        "fromPort": "w",
+        "toPort": "e",
+        "via": [],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "raw",
+        "to": "decode",
+        "label": "Download raw objects / HTTPS",
+        "labelAt": [
+          680,
+          220
+        ],
+        "fromPort": "n",
+        "toPort": "w",
+        "via": [
+          [
+            1210,
+            225
+          ],
+          [
+            95,
+            225
+          ],
+          [
+            95,
+            850
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      },
+      {
+        "from": "decode",
+        "to": "curated",
+        "label": "Upload decoded records / HTTPS",
+        "labelAt": [
+          950,
+          780
+        ],
+        "fromPort": "e",
+        "toPort": "n",
+        "via": [
+          [
+            850,
+            850
+          ],
+          [
+            850,
+            465
+          ],
+          [
+            1210,
+            465
+          ]
+        ],
+        "color": "#2563a6",
+        "dashed": false,
+        "arrow": true
+      }
+    ],
+    "notes": [
+      {
+        "text": "The lab decoder runs on the learner workstation. S3 is a managed service outside the VPC; Athena reads the curated prefix.",
+        "at": [
+          829,
+          1000
+        ]
+      }
+    ]
+  }
+}

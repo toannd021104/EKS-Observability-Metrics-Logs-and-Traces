@@ -1,0 +1,17 @@
+{
+  "hpa_current_metrics": [
+    {
+      "resource": {
+        "current": {
+          "averageUtilization": 2,
+          "averageValue": "2m"
+        },
+        "name": "cpu"
+      },
+      "type": "Resource"
+    }
+  ],
+  "current_replicas": 2,
+  "desired_replicas": 2,
+  "scale_out_claim": "not demonstrated; low-rate test traffic"
+}

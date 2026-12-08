@@ -1,0 +1,1513 @@
+# Default values for amazon-cloudwatch-observability.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+## Provide a name in place of cloudwatchagent-operator.
+##
+nameOverride: ""
+## Provide the ClusterName (this is a required parameter)
+clusterName:
+# Endpoint overrides for isolated regions (commercial regions defaults to empty) the front will have logs.${REGION}
+adcEndpointOverrides:
+  us-iso-east-1: c2s.ic.gov
+  us-iso-west-1: c2s.ic.gov
+  us-isob-east-1: sc2s.sgov.gov
+  us-isof-south-1: csp.hci.ic.gov
+  eu-isoe-west-1: cloud.adc-e.uk
+  eusc-de-east-1: amazonaws.eu
+## Provide the Region (this is a required parameter)
+region:
+k8sMode: EKS # can be EKS | ROSA | K8S | AKS | GKE
+## IAM role ARN for AKS/GKE workload-identity federation (required when k8sMode is AKS or GKE)
+roleArn:
+## Enable dualstack endpoints for IPv6 support (default: false)
+useDualstackEndpoint: false
+## Provide default tolerations
+tolerations:
+  - operator: Exists
+## Custom labels applied to addon pods. Overridable per component
+## (e.g. `manager.podLabels`, `containerLogs.fluentBit.podLabels`).
+podLabels: {}
+## Custom annotations applied to addon pods. Overridable per component.
+podAnnotations: {}
+## Topology spread constraints applied to addon pods. Overridable per component.
+## See https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
+topologySpreadConstraints: []
+## Default priorityClassName. Applied to workloads that don't already declare a
+## component-level priorityClassName; component values take precedence.
+priorityClassName: ""
+## Opt-in PodDisruptionBudget for supported workloads. Overridable per component.
+## When enabled, provide either maxUnavailable OR minAvailable
+## (mutually exclusive per Kubernetes PDB spec). If both are present after Helm
+## value merge (e.g. root default `maxUnavailable: 1` plus a component-level
+## `minAvailable: N`), `minAvailable` wins and `maxUnavailable` is dropped.
+podDisruptionBudget:
+  enabled: false
+  maxUnavailable: 1
+  # minAvailable:
+containerLogs:
+  enabled: true
+  fluentBit:
+    image:
+      repository: aws-for-fluent-bit
+      tag: 3.5.9
+      tagWindows: 2.31.12-windowsservercore
+      repositoryDomainMap:
+        public: public.ecr.aws/aws-observability
+        cn-north-1: 128054284489.dkr.ecr.cn-north-1.amazonaws.com.cn
+        cn-northwest-1: 128054284489.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+        us-gov-east-1: 161423150738.dkr.ecr.us-gov-east-1.amazonaws.com
+        us-gov-west-1: 161423150738.dkr.ecr.us-gov-west-1.amazonaws.com
+    securityContext: {}
+    resources:
+      limits:
+        cpu: 500m
+        memory: 250Mi
+      requests:
+        cpu: 50m
+        memory: 25Mi
+    ## Override root tolerations
+    # tolerations: []
+    priorityClassName: system-node-critical
+    updateStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxUnavailable: 1
+        maxSurge: 0
+    config:
+      service: |
+        [SERVICE]
+          Flush                     5
+          Grace                     30
+          Log_Level                 error
+          Daemon                    off
+          Parsers_File              parsers.conf
+          storage.path              /var/fluent-bit/state/flb-storage/
+          storage.sync              normal
+          storage.checksum          off
+          storage.backlog.mem_limit 5M
+      customParsers: |
+        [PARSER]
+          Name                syslog
+          Format              regex
+          Regex               ^(?<time>[^ ]* {1,2}[^ ]* [^ ]*) (?<host>[^ ]*) (?<ident>[a-zA-Z0-9_\/\.\-]*)(?:\[(?<pid>[0-9]+)\])?(?:[^\:]*\:)? *(?<message>.*)$
+          Time_Key            time
+          Time_Format         %b %d %H:%M:%S
+
+        [PARSER]
+          Name                container_firstline
+          Format              regex
+          Regex               (?<log>(?<="log":")\S(?!\.).*?)(?<!\\)".*(?<stream>(?<="stream":").*?)".*(?<time>\d{4}-\d{1,2}-\d{1,2}T\d{2}:\d{2}:\d{2}\.\w*).*(?=})
+          Time_Key            time
+          Time_Format         %Y-%m-%dT%H:%M:%S.%LZ
+
+        [PARSER]
+          Name                cwagent_firstline
+          Format              regex
+          Regex               (?<log>(?<="log":")\d{4}[\/-]\d{1,2}[\/-]\d{1,2}[ T]\d{2}:\d{2}:\d{2}(?!\.).*?)(?<!\\)".*(?<stream>(?<="stream":").*?)".*(?<time>\d{4}-\d{1,2}-\d{1,2}T\d{2}:\d{2}:\d{2}\.\w*).*(?=})
+          Time_Key            time
+          Time_Format         %Y-%m-%dT%H:%M:%S.%LZ
+      extraFiles:
+        application-log.conf: |
+          [INPUT]
+            Name                tail
+            Tag                 application.*
+            Exclude_Path        /var/log/containers/cloudwatch-agent*, /var/log/containers/fluent-bit*, /var/log/containers/aws-node*, /var/log/containers/kube-proxy*
+            Path                /var/log/containers/*.log
+            multiline.parser    docker, cri
+            DB                  /var/fluent-bit/state/flb_container.db
+            Mem_Buf_Limit       50MB
+            Skip_Long_Lines     On
+            Refresh_Interval    10
+            Rotate_Wait         30
+            storage.type        filesystem
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [INPUT]
+            Name                tail
+            Tag                 application.*
+            Path                /var/log/containers/fluent-bit*
+            multiline.parser    docker, cri
+            DB                  /var/fluent-bit/state/flb_log.db
+            Mem_Buf_Limit       5MB
+            Skip_Long_Lines     On
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [INPUT]
+            Name                tail
+            Tag                 application.*
+            Path                /var/log/containers/cloudwatch-agent*
+            multiline.parser    docker, cri
+            DB                  /var/fluent-bit/state/flb_cwagent.db
+            Mem_Buf_Limit       5MB
+            Skip_Long_Lines     On
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [FILTER]
+            Name                aws
+            Match               application.*
+            az                  false
+            ec2_instance_id     false
+            Enable_Entity       true
+
+          [FILTER]
+            Name                kubernetes
+            Match               application.*
+            Kube_URL            https://kubernetes.default.svc:443
+            Kube_Tag_Prefix     application.var.log.containers.
+            Merge_Log           On
+            Merge_Log_Key       log_processed
+            K8S-Logging.Parser  On
+            K8S-Logging.Exclude Off
+            Labels              Off
+            Annotations         Off
+            Use_Kubelet         On
+            Kubelet_Port        10250
+            Buffer_Size         0
+            Use_Pod_Association On
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               application.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/application
+            log_stream_prefix   ${HOST_NAME}-
+            auto_create_group   true
+            extra_user_agent    container-insights
+            {{- if hasKey .Values.adcEndpointOverrides .Values.region }}
+            endpoint            logs.${AWS_REGION}.{{ index .Values.adcEndpointOverrides .Values.region }}
+            {{- end }}
+            add_entity          true
+        dataplane-log.conf: |
+          [INPUT]
+            Name                systemd
+            Tag                 dataplane.systemd.*
+            Systemd_Filter      _SYSTEMD_UNIT=docker.service
+            Systemd_Filter      _SYSTEMD_UNIT=containerd.service
+            Systemd_Filter      _SYSTEMD_UNIT=kubelet.service
+            DB                  /var/fluent-bit/state/systemd.db
+            Path                /var/log/journal
+            Read_From_Tail      ${READ_FROM_TAIL}
+
+          [INPUT]
+            Name                tail
+            Tag                 dataplane.tail.*
+            Path                /var/log/containers/aws-node*, /var/log/containers/kube-proxy*
+            multiline.parser    docker, cri
+            DB                  /var/fluent-bit/state/flb_dataplane_tail.db
+            Mem_Buf_Limit       50MB
+            Skip_Long_Lines     On
+            Refresh_Interval    10
+            Rotate_Wait         30
+            storage.type        filesystem
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [FILTER]
+            Name                modify
+            Match               dataplane.systemd.*
+            Rename              _HOSTNAME                   hostname
+            Rename              _SYSTEMD_UNIT               systemd_unit
+            Rename              MESSAGE                     message
+            Remove_regex        ^((?!hostname|systemd_unit|message).)*$
+
+          [FILTER]
+            Name                aws
+            Match               dataplane.*
+            imds_version        v2
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               dataplane.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/dataplane
+            log_stream_prefix   ${HOST_NAME}-
+            auto_create_group   true
+            extra_user_agent    container-insights
+            {{- if hasKey .Values.adcEndpointOverrides .Values.region }}
+            endpoint            logs.${AWS_REGION}.{{ index .Values.adcEndpointOverrides .Values.region }}
+            {{- end }}
+        host-log.conf: |
+          [INPUT]
+            Name                systemd
+            Tag                 host.dmesg
+            Systemd_Filter      _TRANSPORT=kernel
+            DB                  /var/fluent-bit/state/flb_dmesg.db
+            Path                /var/log/journal
+            Read_From_Tail      ${READ_FROM_TAIL}
+
+          [INPUT]
+            Name                systemd
+            Tag                 host.messages
+            Systemd_Filter      PRIORITY=0
+            Systemd_Filter      PRIORITY=1
+            Systemd_Filter      PRIORITY=2
+            Systemd_Filter      PRIORITY=3
+            Systemd_Filter      PRIORITY=4
+            Systemd_Filter      PRIORITY=5
+            Systemd_Filter      PRIORITY=6
+            DB                  /var/fluent-bit/state/flb_messages.db
+            Path                /var/log/journal
+            Read_From_Tail      ${READ_FROM_TAIL}
+
+          [INPUT]
+            Name                systemd
+            Tag                 host.secure
+            Systemd_Filter      SYSLOG_FACILITY=10
+            DB                  /var/fluent-bit/state/flb_secure.db
+            Path                /var/log/journal
+            Read_From_Tail      ${READ_FROM_TAIL}
+
+          [FILTER]
+            Name                aws
+            Match               host.*
+            imds_version        v2
+
+          [FILTER]
+            Name                grep
+            Match               host.messages
+            Exclude             SYSLOG_FACILITY /^(2|9|10)$/
+
+          [FILTER]
+            Name                modify
+            Match               host.*
+            Rename             _HOSTNAME host
+            Rename             MESSAGE message
+            Rename             SYSLOG_IDENTIFIER ident
+            Rename             SYSLOG_PID pid
+            Remove_regex       [A-Z]
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               host.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/host
+            log_stream_prefix   ${HOST_NAME}.
+            auto_create_group   true
+            extra_user_agent    container-insights
+            {{- if hasKey .Values.adcEndpointOverrides .Values.region }}
+            endpoint            logs.${AWS_REGION}.{{ index .Values.adcEndpointOverrides .Values.region }}
+            {{- end }}
+    configWindows:
+      service: |
+        [ SERVICE ]
+          Flush                       5
+          Log_Level                   error
+          Daemon                      off
+          net.dns.resolver            LEGACY
+          Parsers_File                parsers.conf
+
+          @INCLUDE application-log.conf
+          @INCLUDE dataplane-log.conf
+          @INCLUDE host-log.conf
+      customParsers: |
+        [PARSER]
+          Name                docker
+          Format              json
+          Time_Key            time
+          Time_Format         %b %d %H:%M:%S
+
+        [PARSER]
+          Name                container_firstline
+          Format              regex
+          Regex               (?<log>(?<="log":")\S(?!\.).*?)(?<!\\)".*(?<stream>(?<="stream":").*?)".*(?<time>\d{4}-\d{1,2}-\d{1,2}T\d{2}:\d{2}:\d{2}\.\w*).*(?=})
+          Time_Key            time
+          Time_Format         %Y-%m-%dT%H:%M:%S.%LZ
+
+        [PARSER]
+          Name                dataplane_firstline
+          Format              regex
+          Regex               (?<log>(?<="log":")\S(?!\.).*?)(?<!\\)".*(?<stream>(?<="stream":").*?)".*(?<time>\d{4}-\d{1,2}-\d{1,2}T\d{2}:\d{2}:\d{2}\.\w*).*(?=})
+          Time_Key            time
+          Time_Format         %Y-%m-%dT%H:%M:%S.%LZ
+      extraFiles:
+        application-log.conf: |
+          [INPUT]
+            Name                tail
+            Tag                 application.*
+            Exclude_Path        C:\\var\\log\\containers\\fluent-bit*, C:\\var\\log\\containers\\cloudwatch-agent*
+            Path                C:\\var\\log\\containers\\*.log
+            Parser              docker
+            DB                  C:\\var\\fluent-bit\\state\\flb_container.db
+            Mem_Buf_Limit       50MB
+            Skip_Long_Lines     On
+            Rotate_Wait         30
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [INPUT]
+            Name                tail
+            Tag                 application.*
+            Path                C:\\var\\log\\containers\\fluent-bit*
+            Parser              docker
+            DB                  C:\\var\\fluent-bit\\state\\flb_log.db
+            Mem_Buf_Limit       5MB
+            Skip_Long_Lines     On
+            Rotate_Wait         30
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [INPUT]
+            Name                tail
+            Tag                 application.*
+            Path                C:\\var\\log\\containers\\cloudwatch-agent*
+            Parser              docker
+            DB                  C:\\var\\fluent-bit\\state\\flb_cwagent.db
+            Mem_Buf_Limit       5MB
+            Skip_Long_Lines     On
+            Rotate_Wait         30
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [FILTER]
+            Name                aws
+            Match               application.*
+            az                  false
+            ec2_instance_id     false
+
+          [FILTER]
+            Name                kubernetes
+            Match               application.*
+            Kube_URL            https://kubernetes.default.svc:443
+            Kube_Tag_Prefix     application.C.var.log.containers.
+            Merge_Log           On
+            Merge_Log_Key       log_processed
+            K8S-Logging.Parser  On
+            K8S-Logging.Exclude Off
+            Labels              Off
+            Annotations         Off
+            Use_Kubelet         On
+            Kubelet_Port        10250
+            Buffer_Size         0
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               application.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/application
+            log_stream_prefix   ${HOST_NAME}-
+            auto_create_group   true
+            extra_user_agent    container-insights
+        dataplane-log.conf: |
+          [INPUT]
+            Name                tail
+            Tag                 dataplane.tail.*
+            Path                C:\\ProgramData\\containerd\\root\\*.log, C:\\ProgramData\\Amazon\\EKS\\logs\\*.log
+            Parser              dataplane_firstline
+            DB                  C:\\var\\fluent-bit\\state\\flb_dataplane_tail.db
+            Mem_Buf_Limit       5MB
+            Skip_Long_Lines     On
+            Rotate_Wait         30
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [INPUT]
+            Name                tail
+            Tag                 dataplane.tail.C.ProgramData.Amazon.EKS.logs.vpc-bridge
+            Path                C:\\ProgramData\\Amazon\\EKS\\logs\\*.log.*
+            Path_Key            file_name
+            Parser              dataplane_firstline
+            DB                  C:\\var\\fluent-bit\\state\\flb_dataplane_cni_tail.db
+            Mem_Buf_Limit       5MB
+            Skip_Long_Lines     On
+            Rotate_Wait         30
+            Refresh_Interval    10
+            Read_from_Head      ${READ_FROM_HEAD}
+
+          [INPUT]
+            Name                winlog
+            Channels            EKS
+            DB                  C:\\var\\fluent-bit\\state\\flb_eks_winlog.db
+            Interval_Sec        60
+
+          [FILTER]
+            Name                aws
+            Match               dataplane.*
+            imds_version        v2
+
+          [FILTER]
+            Name                aws
+            Match               winlog.*
+            imds_version        v2
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               dataplane.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/dataplane
+            log_stream_prefix   ${HOST_NAME}-
+            auto_create_group   true
+            extra_user_agent    container-insights
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               winlog.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/dataplane
+            log_stream_name     ${HOST_NAME}.windows.kubelet.kubeproxy.service
+            auto_create_group   true
+            extra_user_agent    container-insights
+        host-log.conf: |
+          [INPUT]
+            Name                winlog
+            Channels            System
+            DB                  C:\\var\\fluent-bit\\state\\flb_system_winlog.db
+            Interval_Sec        60
+
+          [FILTER]
+            Name                aws
+            Match               winlog.*
+            imds_version        v2
+
+          [OUTPUT]
+            Name                cloudwatch_logs
+            Match               winlog.*
+            region              ${AWS_REGION}
+            log_group_name      /aws/containerinsights/${CLUSTER_NAME}/host
+            log_stream_name     ${HOST_NAME}.windows.system.events
+            auto_create_group   true
+            extra_user_agent    container-insights
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: eks.amazonaws.com/compute-type
+                  operator: NotIn
+                  values:
+                    - fargate
+    nodeSelector:
+      kubernetes.io/os: linux
+## Provide CloudWatchAgent Operator manager container image and resources.
+##
+manager:
+  name:
+  image:
+    repository: cloudwatch-agent-operator
+    tag: 3.9.0
+    repositoryDomainMap:
+      public: public.ecr.aws/cloudwatch-agent
+      cn-north-1: 934860584483.dkr.ecr.cn-north-1.amazonaws.com.cn
+      cn-northwest-1: 934860584483.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+      us-gov-east-1: 743662458514.dkr.ecr.us-gov-east-1.amazonaws.com
+      us-gov-west-1: 743662458514.dkr.ecr.us-gov-west-1.amazonaws.com
+  autoInstrumentationImage:
+    java:
+      repositoryDomain: public.ecr.aws/aws-observability
+      repository: adot-autoinstrumentation-java
+      tag: v2.33.0
+    python:
+      repositoryDomain: public.ecr.aws/aws-observability
+      repository: adot-autoinstrumentation-python
+      tag: v0.22.0
+    dotnet:
+      repositoryDomain: public.ecr.aws/aws-observability
+      repository: adot-autoinstrumentation-dotnet
+      tag: v1.15.0
+    nodejs:
+      repositoryDomain: public.ecr.aws/aws-observability
+      repository: adot-autoinstrumentation-node
+      tag: v0.13.0
+  applicationSignals:
+    autoMonitor:
+      # monitorAllServices: true; Defaults to true for regions where AppSignals is supported, false otherwise
+      languages:
+        - java
+        - python
+        - dotnet
+        - nodejs
+      restartPods: false
+      exclude:
+        java:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+        python:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+        dotnet:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+        nodejs:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+      customSelector:
+        java:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+        python:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+        dotnet:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+        nodejs:
+          namespaces: []
+          deployments: []
+          daemonsets: []
+          statefulsets: []
+  autoInstrumentationConfiguration:
+    ## service_events and dynamic_instrumentation configure subfeatures of Application Signals.
+    ## Supported for java, python, and nodejs only. The OTLP endpoints (service_events) and API URL
+    ## (dynamic_instrumentation) are always routed to the CloudWatch Agent by the operator and are not
+    ## configurable here. These toggles are unset by default; leaving them unset means the ADOT SDK
+    ## default applies (Service Events follows OTEL_AWS_APPLICATION_SIGNALS_ENABLED).
+    java:
+      runtime_metrics:
+        enabled: "true"
+      # service_events:
+      #   enabled: "false"                    # set "false" to opt out of Service Events
+      #   function_instrument_enabled: "true" # set "true" to enable per-function instrumentation (SDK default: false)
+      # dynamic_instrumentation:
+      #   enabled: "true"                     # set "true" to enable Dynamic Instrumentation
+      # profiling:
+      #   enabled: "true"                     # "true" enables continuous profiling (experimental), "false" disables it;
+      #                                       # needs the node agent's OTLP HTTP endpoint (otlp.*) and
+      #                                       # otlp.profiles.enabled: true. The only key: tune
+      #                                       # ADOT per workload with OTEL_AWS_PROFILER_* in the container's env.
+    python:
+      runtime_metrics:
+        enabled: "true"
+      # service_events:
+      #   enabled: "false"
+      #   function_instrument_enabled: "true"
+      # dynamic_instrumentation:
+      #   enabled: "true"
+    dotnet:
+      runtime_metrics:
+        enabled: "true"
+    nodejs:
+      # service_events:
+      #   enabled: "false"
+      #   function_instrument_enabled: "true"
+      # dynamic_instrumentation:
+      #   enabled: "true"
+  autoInstrumentationResources:
+    java:
+      limits:
+        cpu: 500m
+        memory: 64Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+    python:
+      limits:
+        cpu: 500m
+        memory: 32Mi
+      requests:
+        cpu: 50m
+        memory: 32Mi
+    dotnet:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 50m
+        memory: 128Mi
+    nodejs:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 50m
+        memory: 128Mi
+  autoAnnotateAutoInstrumentation:
+    java:
+      namespaces: []
+      deployments: []
+      daemonsets: []
+      statefulsets: []
+    python:
+      namespaces: []
+      deployments: []
+      daemonsets: []
+      statefulsets: []
+    dotnet:
+      namespaces: []
+      deployments: []
+      daemonsets: []
+      statefulsets: []
+    nodejs:
+      namespaces: []
+      deployments: []
+      daemonsets: []
+      statefulsets: []
+  ports:
+    containerPort: 9443
+    metricsPort: 8080
+    webhookPort: 9443
+    healthzPort: 8081
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+  tolerations: []
+  ## Adds additional environment variables
+  ## e.g ENV_VAR: env_value
+  env:
+    ENABLE_WEBHOOKS: "true"
+  # -- Create the manager ServiceAccount
+  serviceAccount:
+    create: true
+    annotations: {}
+  service:
+    name:
+  affinity: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+  # Enable automatic rolling by forcing a deployment spec change
+  rolling: false
+## Admission webhooks make sure only requests with correctly formatted rules will get into the Operator.
+admissionWebhooks:
+  create: true
+  failurePolicy: Ignore
+  secretName: ""
+  ## Defines the sidecar injection logic for each sub-resource.
+  ## create:
+  ## - true/false, whether or not the webhook will be created. Can be used as an override if specified,
+  ##   otherwise will default to the parent create flag.
+  ## failurePolicy:
+  ## - Ignore, the injection is fail-open. The pod will be created, but the sidecar won't be injected.
+  ## - Fail, the injection is fail-close. If the webhook pod is not ready, pods cannot be created.
+  ## namespaceSelector: Selector rule for particular namespaces. To override from parent to be empty, set to `{}`.
+  agents:
+    # create: true
+    failurePolicy:
+    namespaceSelector:
+  instrumentations:
+    # create: true
+    failurePolicy:
+    namespaceSelector:
+  pods:
+    # create: true
+    failurePolicy: Ignore
+    namespaceSelector:
+  ## Workloads applies Deployments, DaemonSets, and StatefulSets.
+  workloads:
+    # create: true
+    failurePolicy:
+    namespaceSelector:
+  namespaces:
+    # create: true
+    failurePolicy:
+    namespaceSelector:
+  ## Adds a prefix to the mutating webhook name.
+  ## This can be used to order this mutating webhook with all your cluster's mutating webhooks.
+  namePrefix: ""
+  ## Customize webhook timeout duration
+  timeoutSeconds: 10
+  ## Provide selectors for your objects
+  namespaceSelector: {}
+  objectSelector: {}
+  ## TLS Certificate Option 1: Use Helm to automatically generate self-signed certificate.
+  ## autoGenerateCert must be enabled. This is the default option.
+  ## If true, Helm will automatically create a self-signed cert and secret for you.
+  autoGenerateCert:
+    enabled: true
+    expiryDays: 3650 # 10 years
+    recreate: true
+  ## TLS Certificate Option 2: Use certManager to generate self-signed certificate.
+  ## certManager must be enabled. If enabled, it takes precedence over option 1.
+  certManager:
+    enabled: false
+    ## Provide the issuer kind and name to do the cert auth job.
+    ## By default, OpenTelemetry Operator will use self-signer issuer.
+    issuerRef: {}
+    # kind:
+    # name:
+    ## Annotations for the cert and issuer if cert-manager is enabled.
+    certificateAnnotations: {}
+    issuerAnnotations: {}
+  ## Secret annotations
+  secretAnnotations: {}
+  ## Secret labels
+  secretLabels: {}
+## List of AmazonCloudWatchAgent workloads to install & manage, each representing an independent installation of the AmazonCloudWatchAgent CustomResource. Each entry in this list uses the schema & the defaults from $.agent, so only provide any overrides here.
+agents:
+  - name: cloudwatch-agent
+  - name: cloudwatch-agent-cluster-scraper
+    mode: deployment
+    config: "default" # the reserved string "default" indicates building the default config dynamically
+agent:
+  name:
+  mode: daemonset # Represents the mode the AmazonCloudWatchAgent workload will run in (deployment, daemonset or statefulset)
+  replicas: 1 # The total number non-terminated pods targeted by this AmazonCloudWatchAgent's deployment or statefulSet.
+  image:
+    repository: cloudwatch-agent
+    tag: 1.300075.0b2061
+    repositoryDomainMap:
+      public: public.ecr.aws/cloudwatch-agent
+      cn-north-1: 934860584483.dkr.ecr.cn-north-1.amazonaws.com.cn
+      cn-northwest-1: 934860584483.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+      us-gov-east-1: 743662458514.dkr.ecr.us-gov-east-1.amazonaws.com
+      us-gov-west-1: 743662458514.dkr.ecr.us-gov-west-1.amazonaws.com
+  enabled: true
+  hostNetwork: true
+  env: []
+  priorityClassName: system-node-critical
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: eks.amazonaws.com/compute-type
+                operator: NotIn
+                values:
+                  - fargate
+  nodeSelector:
+    kubernetes.io/os: linux
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 250m
+    limits:
+      memory: 512Mi
+      cpu: 500m
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable:
+      maxSurge:
+  ## Override root tolerations
+  # tolerations: []
+  ## TLS Certificate Option 1: Use Helm to automatically generate self-signed certificate.
+  ## autoGenerateCert must be enabled. This is the default option.
+  ## If true, Helm will automatically create a self-signed cert and secret for you.
+  autoGenerateCert:
+    enabled: true
+    expiryDays: 3650 # 10 years
+  ## TLS Certificate Option 2: Use cert-manager to issue the agent certificates.
+  ## cert-manager must be installed. If enabled, it takes precedence over option 1.
+  certManager:
+    enabled: false
+    ## Issuer for the agent certificates. By default the chart creates a self-signed
+    ## CA and a CA Issuer from it. A custom issuer must sign every agent certificate
+    ## from one CA, because the agent, cluster scraper, target allocator and scrape
+    ## targets verify each other with that CA.
+    issuerRef: {}
+    # kind:
+    # name:
+    ## The agent Certificates, and the chart's CA, last agent.autoGenerateCert.expiryDays.
+    ## Annotations for the agent Certificates, and for the chart's Issuers when
+    ## issuerRef is not set.
+    certificateAnnotations: {}
+    issuerAnnotations: {}
+  serviceAccount:
+    name: # override agent service account name
+  config: # optional config that can be provided to override the default config
+  otelConfig: # optional YAML config that can be provided to combine with the build-default-otel-config output
+  prometheus:
+    config:
+    targetAllocator:
+      enabled: false
+      image:
+        ## When otelPrometheusMonitor.enabled is true, this Target Allocator image
+        ## MUST support prometheusCR discovery + per-node + the scraper_role config key,
+        ## pinned together with a matching operator image; an older image CrashLoopBackOffs.
+        repository: cloudwatch-agent-target-allocator
+        tag: 1.2.0
+        repositoryDomainMap:
+          public: public.ecr.aws/cloudwatch-agent
+          cn-north-1: 934860584483.dkr.ecr.cn-north-1.amazonaws.com.cn
+          cn-northwest-1: 934860584483.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+          us-gov-east-1: 743662458514.dkr.ecr.us-gov-east-1.amazonaws.com
+          us-gov-west-1: 743662458514.dkr.ecr.us-gov-west-1.amazonaws.com
+      prometheusCR:
+        enabled: false
+dcgmExporter:
+  enabled: true
+  enableDRACorrelation: true
+  name:
+  image:
+    repository: dcgm-exporter
+    tag: 4.7.0-4.9.0-distroless
+    repositoryDomainMap:
+      public: nvcr.io/nvidia/k8s
+      cn-north-1: 934860584483.dkr.ecr.cn-north-1.amazonaws.com.cn
+      cn-northwest-1: 934860584483.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+      us-gov-east-1: 743662458514.dkr.ecr.us-gov-east-1.amazonaws.com
+      us-gov-west-1: 743662458514.dkr.ecr.us-gov-west-1.amazonaws.com
+  resources:
+    requests:
+      cpu: 250m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 750Mi
+  ## Override root tolerations
+  # tolerations: []
+  configmap: dcgm-exporter-config-map
+  arguments:
+    - --web-config-file=/etc/dcgm-exporter/web-config.yaml
+  service:
+    enable: true
+    type: ClusterIP
+    port: 9400
+    address: :9400
+  kubeletPath: /var/lib/kubelet/pod-resources
+  serviceAccount:
+    name: # override exporter service account name
+  securityContext:
+    capabilities:
+      add:
+        - SYS_ADMIN
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: node.kubernetes.io/instance-type
+                operator: In
+                values:
+                  ## NVIDIA GPU instance types
+                  - g3.4xlarge
+                  - g3.8xlarge
+                  - g3.16xlarge
+                  - g3s.xlarge
+                  - g4ad.2xlarge
+                  - g4ad.4xlarge
+                  - g4ad.8xlarge
+                  - g4ad.16xlarge
+                  - g4ad.xlarge
+                  - g4dn.2xlarge
+                  - g4dn.4xlarge
+                  - g4dn.8xlarge
+                  - g4dn.12xlarge
+                  - g4dn.16xlarge
+                  - g4dn.metal
+                  - g4dn.xlarge
+                  - g5.2xlarge
+                  - g5.4xlarge
+                  - g5.8xlarge
+                  - g5.12xlarge
+                  - g5.16xlarge
+                  - g5.24xlarge
+                  - g5.48xlarge
+                  - g5.xlarge
+                  - g5g.2xlarge
+                  - g5g.4xlarge
+                  - g5g.8xlarge
+                  - g5g.16xlarge
+                  - g5g.metal
+                  - g5g.xlarge
+                  - g6.2xlarge
+                  - g6.4xlarge
+                  - g6.8xlarge
+                  - g6.12xlarge
+                  - g6.16xlarge
+                  - g6.24xlarge
+                  - g6.48xlarge
+                  - g6.xlarge
+                  - g6e.2xlarge
+                  - g6e.4xlarge
+                  - g6e.8xlarge
+                  - g6e.12xlarge
+                  - g6e.16xlarge
+                  - g6e.24xlarge
+                  - g6e.48xlarge
+                  - g6e.xlarge
+                  - g7e.2xlarge
+                  - g7e.4xlarge
+                  - g7e.8xlarge
+                  - g7e.12xlarge
+                  - g7e.24xlarge
+                  - g7e.48xlarge
+                  - gr6.4xlarge
+                  - gr6.8xlarge
+                  - p2.8xlarge
+                  - p2.16xlarge
+                  - p2.xlarge
+                  - p3.2xlarge
+                  - p3.8xlarge
+                  - p3.16xlarge
+                  - p3dn.24xlarge
+                  - p4d.24xlarge
+                  - p4de.24xlarge
+                  - p5.48xlarge
+                  - p5e.48xlarge
+                  - p5en.48xlarge
+                  - p6-b200.48xlarge
+                  - p6-b300.48xlarge
+                  - p6e-gb200.36xlarge
+                  - ml.g3.4xlarge
+                  - ml.g3.8xlarge
+                  - ml.g3.16xlarge
+                  - ml.g3s.xlarge
+                  - ml.g4ad.2xlarge
+                  - ml.g4ad.4xlarge
+                  - ml.g4ad.8xlarge
+                  - ml.g4ad.16xlarge
+                  - ml.g4ad.xlarge
+                  - ml.g4dn.2xlarge
+                  - ml.g4dn.4xlarge
+                  - ml.g4dn.8xlarge
+                  - ml.g4dn.12xlarge
+                  - ml.g4dn.16xlarge
+                  - ml.g4dn.metal
+                  - ml.g4dn.xlarge
+                  - ml.g5.2xlarge
+                  - ml.g5.4xlarge
+                  - ml.g5.8xlarge
+                  - ml.g5.12xlarge
+                  - ml.g5.16xlarge
+                  - ml.g5.24xlarge
+                  - ml.g5.48xlarge
+                  - ml.g5.xlarge
+                  - ml.g5g.2xlarge
+                  - ml.g5g.4xlarge
+                  - ml.g5g.8xlarge
+                  - ml.g5g.16xlarge
+                  - ml.g5g.metal
+                  - ml.g5g.xlarge
+                  - ml.g6.2xlarge
+                  - ml.g6.4xlarge
+                  - ml.g6.8xlarge
+                  - ml.g6.12xlarge
+                  - ml.g6.16xlarge
+                  - ml.g6.24xlarge
+                  - ml.g6.48xlarge
+                  - ml.g6.xlarge
+                  - ml.g6e.2xlarge
+                  - ml.g6e.4xlarge
+                  - ml.g6e.8xlarge
+                  - ml.g6e.12xlarge
+                  - ml.g6e.16xlarge
+                  - ml.g6e.24xlarge
+                  - ml.g6e.48xlarge
+                  - ml.g6e.xlarge
+                  - ml.g7e.2xlarge
+                  - ml.g7e.4xlarge
+                  - ml.g7e.8xlarge
+                  - ml.g7e.12xlarge
+                  - ml.g7e.24xlarge
+                  - ml.g7e.48xlarge
+                  - ml.gr6.4xlarge
+                  - ml.gr6.8xlarge
+                  - ml.p2.8xlarge
+                  - ml.p2.16xlarge
+                  - ml.p2.xlarge
+                  - ml.p3.2xlarge
+                  - ml.p3.8xlarge
+                  - ml.p3.16xlarge
+                  - ml.p3dn.24xlarge
+                  - ml.p4d.24xlarge
+                  - ml.p4de.24xlarge
+                  - ml.p5.48xlarge
+                  - ml.p5e.48xlarge
+                  - ml.p5en.48xlarge
+                  - ml.p6-b200.48xlarge
+                  - ml.p6e-gb200.36xlarge
+              - key: eks.amazonaws.com/compute-type
+                operator: NotIn
+                values:
+                  - fargate
+  nodeSelector:
+    kubernetes.io/os: linux
+neuronMonitor:
+  enabled: true
+  name:
+  image:
+    repository: neuron-monitor
+    tag: 1.13.1
+    repositoryDomainMap:
+      public: public.ecr.aws/neuron
+  resources:
+    limits:
+      cpu: 500m
+      memory: 500Mi
+    requests:
+      cpu: 256m
+      memory: 128Mi
+  ## Override root tolerations
+  # tolerations: []
+  configmap: neuron-monitor-config-map
+  service:
+    enable: true
+    type: ClusterIP
+    port: 8000
+    address: :8000
+  securityContext:
+    runAsNonRoot: false
+    runAsUser: 0
+    capabilities:
+      add:
+        - SYS_ADMIN
+  serviceAccount:
+    name: # override exporter service account name
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: node.kubernetes.io/instance-type
+                operator: In
+                values:
+                  ## Tranium/Infrentia instance types
+                  - trn1.2xlarge
+                  - trn1.32xlarge
+                  - trn1n.32xlarge
+                  - trn2.3xlarge
+                  - trn2.48xlarge
+                  - trn2a.48xlarge
+                  - trn2n.48xlarge
+                  - trn2u.48xlarge
+                  - inf1.xlarge
+                  - inf1.2xlarge
+                  - inf1.6xlarge
+                  - inf1.24xlarge
+                  - inf2.xlarge
+                  - inf2.8xlarge
+                  - inf2.24xlarge
+                  - inf2.48xlarge
+                  - ml.trn1.2xlarge
+                  - ml.trn1.32xlarge
+                  - ml.trn1n.32xlarge
+                  - ml.inf1.xlarge
+                  - ml.inf1.2xlarge
+                  - ml.inf1.6xlarge
+                  - ml.inf1.24xlarge
+                  - ml.inf2.xlarge
+                  - ml.inf2.8xlarge
+                  - ml.inf2.24xlarge
+                  - ml.inf2.48xlarge
+              - key: eks.amazonaws.com/compute-type
+                operator: NotIn
+                values:
+                  - fargate
+  nodeSelector:
+    kubernetes.io/os: linux
+
+kubeStateMetrics:
+  enabled: true
+  name:
+  ## TODO: Add replicas, PDB, and HPA configuration in a follow-up.
+  image:
+    repository: kube-state-metrics/kube-state-metrics
+    tag: v2.20.0
+    repositoryDomainMap:
+      public: registry.k8s.io
+      cn-north-1: 918309763551.dkr.ecr.cn-north-1.amazonaws.com.cn
+      cn-northwest-1: 961992271922.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+      us-gov-east-1: 151742754352.dkr.ecr.us-gov-east-1.amazonaws.com
+      us-gov-west-1: 013241004608.dkr.ecr.us-gov-west-1.amazonaws.com
+    # Used in China/GovCloud regions where the public upstream image isn't available; the helper falls back to repositoryDomainMap[region]/restrictedRepository:restrictedTag
+    restrictedRepository: eks/kube-state-metrics
+    restrictedTag: v2.20.0-eksbuild.11
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  securityContext: {}
+  ## Override root tolerations
+  # tolerations: []
+  affinity: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+  service:
+    type: ClusterIP
+    port: 8443
+  serviceAccount:
+    name:
+  ## KSM resources are only created when both kubeStateMetrics.enabled and otelContainerInsights.enabled are true.
+
+nodeExporter:
+  enabled: true
+  name:
+  image:
+    repository: prometheus/node-exporter
+    tag: v1.12.1
+    repositoryDomainMap:
+      public: quay.io
+      cn-north-1: 918309763551.dkr.ecr.cn-north-1.amazonaws.com.cn
+      cn-northwest-1: 961992271922.dkr.ecr.cn-northwest-1.amazonaws.com.cn
+      us-gov-east-1: 151742754352.dkr.ecr.us-gov-east-1.amazonaws.com
+      us-gov-west-1: 013241004608.dkr.ecr.us-gov-west-1.amazonaws.com
+    # Used in China/GovCloud regions where the public upstream image isn't available; the helper falls back to repositoryDomainMap[region]/restrictedRepository:restrictedTag
+    restrictedRepository: eks/prometheus-node-exporter
+    restrictedTag: v1.12.1-eksbuild.12
+  resources:
+    limits:
+      cpu: 200m
+      memory: 100Mi
+    requests:
+      cpu: 50m
+      memory: 30Mi
+  securityContext: {}
+  ## Override root tolerations
+  # tolerations: []
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: eks.amazonaws.com/compute-type
+                operator: NotIn
+                values:
+                  - fargate
+  nodeSelector:
+    kubernetes.io/os: linux
+  service: {}
+  serviceAccount:
+    name:
+
+## Controls the legacy Container Insights pipeline (CloudWatch Agent collecting kubernetes metrics via logs.metrics_collected.kubernetes).
+## When set to false, the kubernetes key is removed from the agent config, disabling legacy CI metrics collection.
+## Can run alongside otelContainerInsights — both pipelines are independent.
+containerInsights:
+  enabled: true
+  ## The agent in the agents array that receives legacy Container Insights config.
+  targetAgent: "cloudwatch-agent"
+
+## Controls the Application Signals pipeline (application performance monitoring via traces and metrics).
+applicationSignals:
+  enabled: true
+  ## The agent in the agents array that receives Application Signals config.
+  targetAgent: "cloudwatch-agent"
+
+## ══════════════════════════════════════════════════════════════════════════════
+## OTLP endpoint
+## ══════════════════════════════════════════════════════════════════════════════
+##
+## An OTLP endpoint on every node, served by the node agent (cloudwatch-agent).
+## Workloads send OTLP metrics, traces, logs and profiles to
+## cloudwatch-agent.<release namespace> (gRPC on grpc.port, HTTP on http.port),
+## in plaintext. The telemetry gets the same Kubernetes and cloud attributes,
+## including pod and node labels, as Container Insights gives the same pod, and
+## the otelFilters settings below apply to it. See "OTLP endpoint" in the chart
+## README.
+##
+## The endpoint replaces the agents[].config value "default:otel", which the
+## chart now ignores: otlp.enabled alone turns OTLP on or off. Profiles need
+## agent image 1.300075.0 or later. Another collector that holds the same host ports
+## leaves one of the two pods Pending: change the ports or set enabled to false.
+otlp:
+  enabled: true
+  grpc:
+    enabled: true
+    port: 4317
+  http:
+    enabled: true
+    port: 4318
+  ## Request rate, error and duration metrics computed from the received traces.
+  spanMetrics:
+    enabled: true
+  ## OTLP profiles, exported to CloudWatch (/v1development/profiles). Needs agent
+  ## image 1.300075.0 or later, which turns on the collector's profiles support;
+  ## on an older image the agent does not start with profiles enabled. Set to
+  ## false when you pin an older agent image.
+  profiles:
+    enabled: true
+
+## ══════════════════════════════════════════════════════════════════════════════
+## Service identity
+## ══════════════════════════════════════════════════════════════════════════════
+##
+## How the chart sets service.name, service.namespace, service.version and
+## service.instance.id on the telemetry it enriches (the OTLP endpoint, and
+## OTEL Container Insights metrics, kube-state-metrics and application logs),
+## per the OpenTelemetry Kubernetes convention: the sender's value, then the
+## resource.opentelemetry.io/service.* pod annotations, then the workload
+## names. See "Service identity" in the chart README.
+otelServiceIdentity:
+  ## Also use the pod labels app.kubernetes.io/instance and
+  ## app.kubernetes.io/name for service.name, and app.kubernetes.io/version for
+  ## service.version, after the annotations. Off by default, as the convention
+  ## asks: all pods of one Helm release usually share app.kubernetes.io/instance,
+  ## so they would share a service.name.
+  useAppLabels: false
+
+## ══════════════════════════════════════════════════════════════════════════════
+## CRD updates
+## ══════════════════════════════════════════════════════════════════════════════
+##
+## Helm installs the CRDs in this chart's crds/ directory on the first helm install
+## and never updates them on helm upgrade. A cluster upgraded with helm upgrade would
+## keep the CRDs of the chart version it was first installed with, and the API server
+## would reject or drop fields that a newer chart sets on its custom resources (for
+## example targetAllocator.allocationStrategy per-node and
+## targetAllocator.prometheusCR.scraperRole, which otelPrometheusMonitor uses).
+##
+## upgradeJob runs as a Helm pre-install and pre-upgrade hook, before Helm applies
+## the rest of the release, and applies this chart's crds/ with
+## kubectl apply --server-side --force-conflicts. The same approach as the
+## kube-prometheus-stack chart's crds.upgradeJob. It does not run on helm rollback,
+## so a rollback leaves the newer CRDs in place. The hook's ConfigMaps,
+## ServiceAccount, ClusterRole and ClusterRoleBinding are deleted after it succeeds.
+## The Job may only patch CRDs, so it updates only the chart's CRDs that are already
+## installed; a CRD that a later chart version adds is not created (apply crds/ for that).
+##
+## The EKS add-on applies crds/ itself and renders the chart without hooks. Argo CD also
+## applies crds/ itself on every sync; the hook objects carry argocd.argoproj.io/hook: Skip,
+## so Argo CD does not run the Job. The Job matters for helm upgrade.
+##
+## The image comes from registry.k8s.io, which the isolated and sovereign regions (China,
+## GovCloud, the ISO regions and the EU Sovereign Cloud) can't reach, so the Job renders
+## there only when image.repositoryDomainMap has an entry for the region. With a region
+## entry, the image is <entry>/<restrictedRepository>:<restrictedTag> (repository and tag
+## when those are empty), as for kube-state-metrics.
+## Elsewhere every helm install and upgrade pulls the image from repositoryDomainMap.public.
+## Nodes behind a mirror or restricted egress need the image mirrored there (set
+## repositoryDomainMap.public, repository and tag) or upgradeJob.enabled false; otherwise
+## the Job can't start and the install or upgrade fails at the hook.
+##
+## Without the Job (upgradeJob.enabled false, or one of those regions without an entry),
+## otelPrometheusMonitor checks the installed CRD and fails the upgrade with the kubectl
+## command to run. helm upgrade --no-hooks skips the Job and that check, so the API server
+## rejects or drops the newer fields as it would without the Job.
+crds:
+  upgradeJob:
+    enabled: true
+    image:
+      repository: kubectl
+      tag: v1.35.10
+      ## Path and tag in a regional mirror (used for regions in repositoryDomainMap).
+      restrictedRepository: ""
+      restrictedTag: ""
+      repositoryDomainMap:
+        public: registry.k8s.io
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    ## The Job's node selector and tolerations. tolerations falls back to the
+    ## top-level tolerations when unset.
+    nodeSelector: {}
+    tolerations:
+    ## Extra annotations and labels for the Job's pod.
+    podAnnotations: {}
+    podLabels: {}
+
+## Scrapes the targets selected by ServiceMonitor and PodMonitor objects
+## (monitoring.coreos.com/v1) and sends the metrics to CloudWatch over OTLP, with
+## cloudwatch.solution k8s-otel-prometheus-monitors. Works with or without
+## otelContainerInsights. The per-node agent (targetAgent below) scrapes each target on
+## its own node; monitors annotated cloudwatch.aws.amazon.com/scraper: cluster-scraper go
+## to the cluster-scraper agent (clusterScraperAgent below) instead. The series always go
+## to the regional CloudWatch endpoint (otelContainerInsights.cloudwatchMetricsEndpoint
+## does not apply to them), and the up metric is kept for every target, so up == 0 shows a
+## target that fails to scrape. otelFilters.namespaces, metricNames and podLabels apply to
+## these series too; a metricNames include list that leaves out up drops up as well.
+##
+## ServiceMonitor/PodMonitor CRDs: this chart does not install them. When enabled, the
+## operator runs with --manage-prometheus-crds and creates both CRDs (prometheus-operator
+## v0.92.0 schema) only if they do not exist. A copy installed by prometheus-operator,
+## kube-prometheus-stack, Argo CD or kubectl is left unchanged. The operator never
+## deletes the CRDs and does not set an owner reference, so uninstalling this chart or
+## the EKS add-on leaves the CRDs, and every ServiceMonitor/PodMonitor, in place. To
+## remove them after uninstalling:
+##   kubectl delete crd servicemonitors.monitoring.coreos.com podmonitors.monitoring.coreos.com
+## (this also deletes every ServiceMonitor and PodMonitor in the cluster).
+##
+## IMAGE PREREQUISITE: this drives the Target Allocator with prometheusCR discovery, the
+## per-node allocation strategy, a scraper_role config key and label-selector monitor
+## selectors, and passes --manage-prometheus-crds to the operator. The pinned Target Allocator image
+## (agent.prometheus.targetAllocator.image, default cloudwatch-agent-target-allocator:1.1.0)
+## AND the operator image must both be builds that support these; an older image
+## CrashLoopBackOffs on boot rather than degrading. enabled defaults to false until
+## operator and Target Allocator images with this support are released.
+otelPrometheusMonitor:
+  enabled: false
+  ## Lets the Target Allocator read the Secrets that monitors reference for basicAuth,
+  ## authorization, oauth2 and tlsConfig. It grants the Target Allocator get on Secrets in
+  ## every namespace (no list or watch: it reads each Secret by the name in the monitor).
+  ## Without it those monitors scrape with empty credentials: the target rejects the
+  ## scrape, the Target Allocator logs "Failed to obtain credentials for a ServiceMonitor"
+  ## (or PodMonitor), and no metrics reach CloudWatch for that monitor. The Target
+  ## Allocator sends the credentials to the agents only over its mTLS endpoint, and picks
+  ## up a rotated Secret within about 5 minutes. Only takes effect when enabled is true.
+  readSecrets: false
+  ## The agents in the agents array that scrape ServiceMonitor/PodMonitor targets: the
+  ## per-node agent and the cluster-scraper agent. Each gets a Target Allocator. When
+  ## otelContainerInsights is also enabled, these must match otelContainerInsights.targetAgent
+  ## and otelContainerInsights.clusterScraperAgent (both features share one config per agent).
+  targetAgent: "cloudwatch-agent"
+  clusterScraperAgent: "cloudwatch-agent-cluster-scraper"
+  ## How often the targets are scraped, and how often each agent polls its Target Allocator
+  ## for its targets. Must be in "<N>s" format.
+  scrapeInterval: "30s"
+  ## Kubernetes label selectors (matchLabels and/or matchExpressions) that choose which
+  ## ServiceMonitors and PodMonitors are scraped, for example to leave the monitors that your
+  ## own Prometheus scrapes to it. Unset or {} selects every monitor. Applied on both agents.
+  ##   serviceMonitorSelector:
+  ##     matchLabels:
+  ##       cloudwatch: "true"
+  ##   podMonitorSelector:
+  ##     matchExpressions:
+  ##       - {key: team, operator: In, values: [payments, checkout]}
+  ## Setting either selector needs operator and Target Allocator images that accept a full
+  ## LabelSelector there (see IMAGE PREREQUISITE above); the chart's AmazonCloudWatchAgent CRD
+  ## already does. The operator's admission webhook rejects an invalid selector.
+  serviceMonitorSelector: {}
+  podMonitorSelector: {}
+
+## Controls the OTLP-based Container Insights pipeline (node-exporter, kube-state-metrics, cluster-scraper, OTEL collector config).
+## When enabled, deploys additional resources and injects OTEL config into the CloudWatch Agent for metrics collection via OTLP.
+##
+## ══════════════════════════════════════════════════════════════════════════════
+## OTEL Container Insights
+## ══════════════════════════════════════════════════════════════════════════════
+##
+## When otelContainerInsights.enabled is false (default), everything under this
+## section is ignored.
+##
+## When enabled, the agent collects metrics and logs via OTEL pipelines.
+## To disable OTEL logs while keeping metrics, set otelContainerInsights.logs.enabled to false.
+##
+## Supported combinations:
+##   enabled=false              → no OTEL CI (default)
+##   enabled=true               → OTEL metrics + OTEL logs
+##   enabled=true, logs.enabled=false   → OTEL metrics only
+##
+otelContainerInsights:
+  enabled: false
+  ## Correlate DRA-allocated devices to pods on the OTEL metrics path: EFA (dra.net)
+  ## and Neuron (neuron.aws.com), via the agent's awsdevicepodcorrelation processor.
+  ## Requires Kubernetes 1.34+ (the GA resource.k8s.io/v1 DRA API). When false, the
+  ## agent config omits dra_device_types and the agent attempts no ResourceSlice/
+  ## ResourceClaim access — set it false on clusters older than 1.34 or not using DRA.
+  ## GPU DRA correlation is separate and controlled by dcgmExporter.enableDRACorrelation.
+  ## Only takes effect when otelContainerInsights.enabled is true.
+  enableDRACorrelation: true
+  ## OTEL-native CI log pipelines (application, host).
+  ## Only takes effect when otelContainerInsights.enabled is true.
+  logs:
+    enabled: true
+  ## The agent in the agents array that receives node-level OTEL Container Insights config.
+  targetAgent: "cloudwatch-agent"
+  ## The agent in the agents array that receives cluster-level OTEL Container Insights config (apiserver, kube-state-metrics scraping).
+  clusterScraperAgent: "cloudwatch-agent-cluster-scraper"
+  ## Scrape interval for all OTEL CI prometheus receivers. Must be in "<N>s" format (e.g. "30s", "15s").
+  metricResolution: "30s"
+  # Override the CloudWatch Metrics OTLP endpoint. If empty, defaults to monitoring.<region>.amazonaws.com.
+  cloudwatchMetricsEndpoint: ""
+  # Override the CloudWatch Logs OTLP endpoint. If empty, defaults to logs.<region>.amazonaws.com.
+  cloudwatchLogsEndpoint: ""
+  ## ── Solutions ──────────────────────────────────────────────────────────
+  ## Optional Prometheus metric scraping for well-known cluster components.
+  ## Each solution is gated by its own enabled flag so customers only scrape
+  ## what they actually run. Solutions only take effect when
+  ## otelContainerInsights.enabled is true.
+  solutions:
+    ## Global toggle: set to false to disable ALL solutions at once.
+    ## Individual solutions won't activate even if their own enabled flag is true.
+    enabled: true
+    ## Karpenter — cluster autoscaler for Kubernetes.
+    ## Scrapes the Prometheus metrics endpoint exposed by the Karpenter controller.
+    karpenter:
+      enabled: true
+      ## Namespace where Karpenter is deployed.
+      namespace: "kube-system"
+    ## KEDA — Kubernetes Event-Driven Autoscaling.
+    ## Scrapes the Prometheus metrics endpoint exposed by the KEDA operator.
+    ## Requires prometheus.operator.enabled=true in KEDA's Helm values.
+    keda:
+      enabled: true
+      ## Namespace where KEDA is deployed.
+      namespace: "keda"
+    ## vLLM — the model server's own metrics (vllm:* and http_* series).
+    ## Scrapes the model container of KServe InferenceService pods and any
+    ## container running a vLLM image.
+    ## See the chart README.
+    vllm:
+      enabled: true
+    ## SGLang — the model server's own metrics (sglang:* series). Scrapes the
+    ## model container of KServe InferenceService pods (shared with vLLM) and any
+    ## container running an SGLang image. The server must be started with
+    ## --enable-metrics.
+    ## See the chart README.
+    sglang:
+      enabled: true
+    ## Ray — Ray core, Ray Serve and ray.serve.llm metrics (ray_* series), from
+    ## every pod KubeRay labels ray.io/is-ray-node, on the port KubeRay names
+    ## metrics. See the chart README.
+    ray:
+      enabled: true
+    ## KServe — operator health from the kserve-controller-manager, via its
+    ## kube-rbac-proxy on :8443. Scraped by the cluster-scraper.
+    kserve:
+      controlPlane:
+        enabled: true
+        ## Namespace where the kserve-controller-manager runs.
+        namespace: kserve
+    ## Knative Serving — the substrate KServe uses in Serverless mode, absent in
+    ## RawDeployment mode. Both pre- and post-1.19 metric names are handled.
+    knative:
+      ## Request metrics from the queue-proxy sidecar (:9091). On Serving >= 1.19
+      ## this also needs request-metrics-protocol set; see the README.
+      dataPlane:
+        enabled: true
+        ## Namespace where the Knative revision pods run. Empty = all namespaces.
+        namespace: ""
+      ## Autoscaler, activator, controller and webhook metrics from :9090.
+      ## Scraped by the cluster-scraper.
+      controlPlane:
+        enabled: true
+        ## Namespace where the Knative Serving components run.
+        namespace: knative-serving
+
+## ══════════════════════════════════════════════════════════════════════════════
+## OTEL filters
+## ══════════════════════════════════════════════════════════════════════════════
+##
+## OTEL filters: include and exclude lists for the data that the chart's OTEL
+## pipelines collect: OTEL Container Insights, the OTLP endpoint (otlp) and the
+## ServiceMonitor/PodMonitor metrics (otelPrometheusMonitor). A change restarts
+## the agent pods. See "OTEL filters" in the chart README for
+## details.
+otelFilters:
+  ## Namespaces to keep or drop. An entry is a name, a prefix ending in "*", or
+  ## "*". An empty include list keeps every namespace. Exclude wins over include.
+  ## GPU, Neuron and EFA metrics of a filtered pod stay, without the pod.
+  ## ServiceMonitor/PodMonitor metrics are matched by the scraped target's
+  ## namespace, with or without otelContainerInsights.
+  namespaces:
+    include: []
+    exclude: []
+  ## Metric names to keep or drop, with the same rules as namespaces. This
+  ## filter does not apply to logs. Entries are case-sensitive and match the
+  ## exported names, for example DCGM_FI_DEV_GPU_UTIL. A non-empty include list
+  ## also drops every OTLP metric that is not on it, span metrics included, and
+  ## every ServiceMonitor/PodMonitor metric not on it, up included.
+  metricNames:
+    include: []
+    exclude: []
+  ## Pod labels to collect (include) and remove (exclude). An entry is a label
+  ## key, a prefix ending in "*", or "*". recommendedExclusions also removes a
+  ## built-in list of high-cardinality labels. For each label, the first rule
+  ## that matches decides:
+  ##   1. exclude: removed
+  ##   2. a named include entry (a key or a prefix, not "*"): kept
+  ##   3. the built-in list, when recommendedExclusions is true: removed
+  ##   4. include "*" or an empty include list: kept
+  ## Any other label is not collected. To keep one label from the built-in
+  ## list, name it in include, for example include: ["*", "pod-template-hash"].
+  podLabels:
+    include: []
+    exclude: []
+    recommendedExclusions: true
+  ## Node labels. The podLabels rules apply.
+  nodeLabels:
+    include: []
+    exclude: []
+    recommendedExclusions: true

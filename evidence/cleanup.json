@@ -1,0 +1,236 @@
+{
+  "verified_at_utc": "2026-12-06T09:08:57.175189+00:00",
+  "scope": "Only recorded workshop resources, not the whole account",
+  "checks": [
+    {
+      "check": "Owned node ASG absent",
+      "passed": true,
+      "observation": "Owned node ASG not returned"
+    },
+    {
+      "check": "EKS cluster absent",
+      "passed": true,
+      "observation": "ResourceNotFoundException"
+    },
+    {
+      "check": "VPC absent",
+      "passed": true,
+      "observation": "InvalidVpcID.NotFound"
+    },
+    {
+      "check": "NAT no longer active",
+      "passed": true,
+      "observation": "Deleted state or no gateway"
+    },
+    {
+      "check": "Elastic IP released",
+      "passed": true,
+      "observation": "InvalidAllocationID.NotFound"
+    },
+    {
+      "check": "Launch template absent",
+      "passed": true,
+      "observation": "InvalidLaunchTemplateId.NotFound"
+    },
+    {
+      "check": "Worker 1 terminated",
+      "passed": true,
+      "observation": [
+        "terminated"
+      ]
+    },
+    {
+      "check": "Worker 1 root EBS absent",
+      "passed": true,
+      "observation": "InvalidVolume.NotFound"
+    },
+    {
+      "check": "Worker 2 terminated",
+      "passed": true,
+      "observation": [
+        "terminated"
+      ]
+    },
+    {
+      "check": "Worker 2 root EBS absent",
+      "passed": true,
+      "observation": "InvalidVolume.NotFound"
+    },
+    {
+      "check": "Owned log group 1 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned log group 2 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned log group 3 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned log group 4 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned log group 5 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned log group 6 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned log group 7 absent",
+      "passed": true,
+      "observation": "Exact workshop group not returned"
+    },
+    {
+      "check": "Owned S3 bucket absent",
+      "passed": true,
+      "observation": "404"
+    },
+    {
+      "check": "Owned S3 bucket absent",
+      "passed": true,
+      "observation": "404"
+    },
+    {
+      "check": "ECR repository absent",
+      "passed": true,
+      "observation": "RepositoryNotFoundException"
+    },
+    {
+      "check": "Firehose absent",
+      "passed": true,
+      "observation": "ResourceNotFoundException"
+    },
+    {
+      "check": "Alarm Lambda absent",
+      "passed": true,
+      "observation": "ResourceNotFoundException"
+    },
+    {
+      "check": "EventBridge rule absent",
+      "passed": true,
+      "observation": "ResourceNotFoundException"
+    },
+    {
+      "check": "Glue database absent",
+      "passed": true,
+      "observation": "EntityNotFoundException"
+    },
+    {
+      "check": "Athena workgroup absent",
+      "passed": true,
+      "observation": "InvalidRequestException"
+    },
+    {
+      "check": "CodeBuild project absent",
+      "passed": true,
+      "observation": "No owned project returned"
+    },
+    {
+      "check": "Workshop alarms absent",
+      "passed": true,
+      "observation": "No workshop-prefix alarms returned"
+    },
+    {
+      "check": "Owned IAM role 1 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 2 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 3 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 4 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 5 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 6 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 7 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 8 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 9 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 10 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Owned IAM role 11 absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "SNS topic absent",
+      "passed": true,
+      "observation": "NotFound"
+    },
+    {
+      "check": "Owned IAM OIDC provider absent",
+      "passed": true,
+      "observation": "NoSuchEntity"
+    },
+    {
+      "check": "Log KMS key scheduled for deletion",
+      "passed": true,
+      "observation": {
+        "state": "PendingDeletion",
+        "deletion_date": "2026-12-13T16:07:59.044000+07:00"
+      }
+    },
+    {
+      "check": "All four Terraform states empty",
+      "passed": true,
+      "observation": {
+        "foundation": true,
+        "alerts": true,
+        "archive": true,
+        "build": true
+      }
+    }
+  ],
+  "passed": true,
+  "retained": [
+    "Log KMS key pending seven-day deletion, not immediate key erasure",
+    "AWS-managed service-linked roles and service-managed metric/trace history may remain"
+  ],
+  "not_created": [
+    "AMP workspace creation denied by sandbox; OAM/Organizations extensions not deployed"
+  ]
+}

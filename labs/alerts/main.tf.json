@@ -1,0 +1,208 @@
+{
+  "terraform": {
+    "required_version": ">= 1.10, < 2.0",
+    "required_providers": {
+      "aws": {
+        "source": "hashicorp/aws",
+        "version": "~> 6.0"
+      },
+      "archive": {
+        "source": "hashicorp/archive",
+        "version": "~> 2.0"
+      }
+    }
+  },
+  "provider": {
+    "aws": {
+      "region": "${var.region}"
+    }
+  },
+  "variable": {
+    "region": {
+      "type": "string",
+      "default": "us-east-1"
+    },
+    "cluster_name": {
+      "type": "string"
+    }
+  },
+  "locals": {
+    "namespace": "Workshop/EKS",
+    "group": "/aws/containerinsights/${var.cluster_name}/application"
+  },
+  "data": {
+    "aws_caller_identity": {
+      "current": {}
+    },
+    "aws_partition": {
+      "current": {}
+    },
+    "archive_file": {
+      "lambda": {
+        "type": "zip",
+        "source_file": "${path.module}/handler.py",
+        "output_path": "${path.module}/handler.zip"
+      }
+    }
+  },
+  "resource": {
+    "aws_cloudwatch_log_metric_filter": {
+      "ca": {
+        "name": "${var.cluster_name}-ca-errors",
+        "log_group_name": "${local.group}",
+        "pattern": "{ ($.kubernetes.container_name = \"cluster-autoscaler\") && ($.log = %^[EF][0-9]%) }",
+        "metric_transformation": {
+          "name": "AutoscalerErrors",
+          "namespace": "${local.namespace}",
+          "value": "1",
+          "default_value": 0
+        }
+      },
+      "app": {
+        "name": "${var.cluster_name}-app-errors",
+        "log_group_name": "${local.group}",
+        "pattern": "{ $.data.severity = \"ERROR\" }",
+        "metric_transformation": {
+          "name": "ApplicationErrors",
+          "namespace": "${local.namespace}",
+          "value": "1",
+          "default_value": 0
+        }
+      }
+    },
+    "aws_sns_topic": {
+      "alarms": {
+        "name": "${var.cluster_name}-alarms"
+      }
+    },
+    "aws_cloudwatch_metric_alarm": {
+      "ca": {
+        "alarm_name": "${var.cluster_name}-ca-errors",
+        "namespace": "${local.namespace}",
+        "metric_name": "AutoscalerErrors",
+        "statistic": "Sum",
+        "period": 60,
+        "evaluation_periods": 1,
+        "datapoints_to_alarm": 1,
+        "threshold": 0,
+        "comparison_operator": "GreaterThanThreshold",
+        "treat_missing_data": "notBreaching",
+        "alarm_actions": [
+          "${aws_sns_topic.alarms.arn}"
+        ]
+      },
+      "app": {
+        "alarm_name": "${var.cluster_name}-app-errors",
+        "namespace": "${local.namespace}",
+        "metric_name": "ApplicationErrors",
+        "statistic": "Sum",
+        "period": 60,
+        "evaluation_periods": 1,
+        "threshold": 0,
+        "comparison_operator": "GreaterThanThreshold",
+        "treat_missing_data": "notBreaching"
+      },
+      "anomaly": {
+        "alarm_name": "${var.cluster_name}-app-anomaly",
+        "comparison_operator": "GreaterThanUpperThreshold",
+        "evaluation_periods": 2,
+        "threshold_metric_id": "band",
+        "treat_missing_data": "notBreaching",
+        "metric_query": [
+          {
+            "id": "m1",
+            "return_data": true,
+            "metric": {
+              "namespace": "${local.namespace}",
+              "metric_name": "ApplicationErrors",
+              "period": 300,
+              "stat": "Sum"
+            }
+          },
+          {
+            "id": "band",
+            "expression": "ANOMALY_DETECTION_BAND(m1, 2)",
+            "label": "Expected band",
+            "return_data": true
+          }
+        ]
+      }
+    },
+    "aws_cloudwatch_composite_alarm": {
+      "service": {
+        "alarm_name": "${var.cluster_name}-service-errors",
+        "alarm_rule": "ALARM(\"${aws_cloudwatch_metric_alarm.ca.alarm_name}\") OR ALARM(\"${aws_cloudwatch_metric_alarm.app.alarm_name}\")",
+        "alarm_actions": [
+          "${aws_sns_topic.alarms.arn}"
+        ]
+      }
+    },
+    "aws_iam_role": {
+      "lambda": {
+        "name": "${var.cluster_name}-alarm-handler",
+        "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\"}]}"
+      }
+    },
+    "aws_cloudwatch_log_group": {
+      "lambda": {
+        "name": "/aws/lambda/${var.cluster_name}-alarm-handler",
+        "retention_in_days": 7
+      }
+    },
+    "aws_iam_role_policy": {
+      "lambda": {
+        "role": "${aws_iam_role.lambda.id}",
+        "policy": "${jsonencode({Version=\"2012-10-17\",Statement=[{Effect=\"Allow\",Action=[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],Resource=\"${aws_cloudwatch_log_group.lambda.arn}:*\"}]})}"
+      }
+    },
+    "aws_lambda_function": {
+      "handler": {
+        "function_name": "${var.cluster_name}-alarm-handler",
+        "role": "${aws_iam_role.lambda.arn}",
+        "runtime": "python3.12",
+        "handler": "handler.handler",
+        "filename": "${data.archive_file.lambda.output_path}",
+        "source_code_hash": "${data.archive_file.lambda.output_base64sha256}",
+        "timeout": 10,
+        "depends_on": [
+          "aws_cloudwatch_log_group.lambda"
+        ]
+      }
+    },
+    "aws_cloudwatch_event_rule": {
+      "alarm": {
+        "name": "${var.cluster_name}-alarm-state",
+        "event_pattern": "${jsonencode({source=[\"aws.cloudwatch\"],\"detail-type\"=[\"CloudWatch Alarm State Change\"],detail={alarmName=[aws_cloudwatch_metric_alarm.ca.alarm_name,aws_cloudwatch_metric_alarm.app.alarm_name],state={value=[\"ALARM\"]}}})}"
+      }
+    },
+    "aws_cloudwatch_event_target": {
+      "lambda": {
+        "rule": "${aws_cloudwatch_event_rule.alarm.name}",
+        "arn": "${aws_lambda_function.handler.arn}"
+      }
+    },
+    "aws_lambda_permission": {
+      "events": {
+        "statement_id": "EventBridge",
+        "action": "lambda:InvokeFunction",
+        "function_name": "${aws_lambda_function.handler.function_name}",
+        "principal": "events.amazonaws.com",
+        "source_arn": "${aws_cloudwatch_event_rule.alarm.arn}"
+      }
+    },
+    "aws_cloudwatch_dashboard": {
+      "lab": {
+        "dashboard_name": "${var.cluster_name}",
+        "dashboard_body": "${jsonencode({widgets=[{type=\"metric\",x=0,y=0,width=12,height=6,properties={region=var.region,title=\"Log-derived errors\",metrics=[[\"Workshop/EKS\",\"AutoscalerErrors\"],[\"Workshop/EKS\",\"ApplicationErrors\"]],stat=\"Sum\",period=60}},{type=\"metric\",x=0,y=6,width=12,height=6,properties={region=var.region,title=\"Node CPU by node (CloudWatch mode)\",metrics=[[{expression=\"SELECT AVG(node_cpu_utilization) FROM SCHEMA(\\\"ContainerInsights\\\", ClusterName, InstanceId, NodeName) WHERE ClusterName = '${var.cluster_name}' GROUP BY NodeName\",id=\"q1\"}]],period=60}}]})}"
+      }
+    }
+  },
+  "output": {
+    "sns_topic": {
+      "value": "${aws_sns_topic.alarms.arn}"
+    },
+    "ca_alarm": {
+      "value": "${aws_cloudwatch_metric_alarm.ca.alarm_name}"
+    }
+  }
+}

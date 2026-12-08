@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/1-architecture/">
+  <link rel="canonical" href="http://localhost:1393/1-architecture/">
+  <title>1. Explain the telemetry architecture · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/1-architecture/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">1. Explain the telemetry architecture</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/1-architecture/" aria-current="page">1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><span aria-current="page">1. Explain the telemetry architecture</span></nav>
+    <article id="body-inner">
+      <h1>1. Explain the telemetry architecture</h1>
+      <h2 id="problem-one-symptom-can-have-several-causes">Problem: one symptom can have several causes</h2>
+<p>An HTTP 500 can follow an inventory exception, failed DNS, a timeout, a denied connection or no ready backend. A restart may be an intentional process exit, an OOM kill or a liveness failure. Collecting more data is useful only if it lets you test competing explanations.</p>
+<p><strong>Logs</strong> record discrete events and their context. <strong>Metrics</strong> aggregate measurements over time under a bounded label/dimension set. <strong>Traces</strong> connect timed spans of a sampled operation across process boundaries. A Kubernetes Event is an API object describing an observed state transition; it is not automatically a durable application log.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Producer</th>
+<th>Collection method</th>
+<th>Storage/query</th>
+<th>What it cannot establish alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control-plane logs</td>
+<td>Managed EKS API/audit/authenticator/controllers/scheduler</td>
+<td>EKS service delivery</td>
+<td>CloudWatch Logs / Logs Insights</td>
+<td>Which application dependency returned an error</td>
+</tr>
+<tr>
+<td>Application logs</td>
+<td>Python process stdout/stderr</td>
+<td>CRI files → Fluent Bit tail</td>
+<td>CloudWatch application group</td>
+<td>Reliable request latency distribution</td>
+</tr>
+<tr>
+<td>Node logs</td>
+<td>kubelet/containerd/kernel journal</td>
+<td>Fluent Bit systemd inputs</td>
+<td>dataplane and host groups</td>
+<td>Every event before collection started</td>
+</tr>
+<tr>
+<td>Kubernetes Events</td>
+<td>Kubernetes components</td>
+<td>API watch → event-watcher stdout → Fluent Bit</td>
+<td>application group</td>
+<td>An exactly-once historical event ledger</td>
+</tr>
+<tr>
+<td>Infrastructure metrics</td>
+<td>kubelet/cAdvisor; object-state exporters</td>
+<td>Selected CW or Prometheus profile</td>
+<td>CloudWatch or Prometheus/AMP</td>
+<td>Full causal explanation of a failed request</td>
+</tr>
+<tr>
+<td>Application metrics</td>
+<td><code>/metrics</code> in both services</td>
+<td>Prometheus scrape in prom/AMP mode</td>
+<td>PromQL / Grafana</td>
+<td>Identity of every failed request</td>
+</tr>
+<tr>
+<td>Spans</td>
+<td>OpenTelemetry SDK</td>
+<td>OTLP → ADOT → X-Ray</td>
+<td>X-Ray trace retrieval</td>
+<td>Unsampled requests or logs never emitted</td>
+</tr>
+</tbody>
+</table>
+<p>Read <a href="https://kubernetes.io/docs/concepts/cluster-administration/logging/">Kubernetes logging</a>
+, <a href="https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/">resource metrics</a>
+ and <a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.html">ADOT/X-Ray</a>
+.</p>
+<h2 id="architecture-and-ownership">Architecture and ownership</h2>
+<p><figure><a href="/1-architecture/overview.svg"><img src="/1-architecture/overview.svg" alt="The implementation paths" loading="lazy"></a><figcaption class="diagram-caption">Managed AWS backends are outside the worker VPC. OTLP inside the lab is plaintext; AWS API export uses TLS and AWS credentials.</figcaption></figure>
+</p>
+<p>The current <a href="https://aws-otel.github.io/docs/getting-started/collector">ADOT getting-started guide</a>
+ recommends CloudWatch Agent for exporting to AWS destinations. This workshop deliberately keeps a trace-only ADOT gateway to expose its processing stages and satisfy the ADOT exercise. A consolidated native alternative must remove that gateway/export path before enabling equivalent CloudWatch-agent OTLP ingestion; this lab is not a claim that separate ADOT is AWS&rsquo;s current default recommendation.</p>
+<p>The recurring business path is <code>POST /orders → POST /reserve</code>. Each process logs its service, route, severity, trace ID and span ID. Counters group by service, route and status; trace IDs and order IDs stay out of metric labels because those dimensions grow with traffic.</p>
+<p>Collection, processing, storage, query, visualization and alerting are separate responsibilities. Fluent Bit enriches records, buffers them and calls <code>PutLogEvents</code>; CloudWatch stores them; Logs Insights scans a selected time range; a metric filter produces a numerical time series; an alarm evaluates that series. A successful collector Pod does not prove any later stage worked.</p>
+<h2 id="prove-the-mental-model">Prove the mental model</h2>
+<p>Before provisioning, draw the path of one error log and one slow request span. Identify the producer, transport, AWS identity, destination and expected observation at each boundary. Check your path against the table above. A path that sends managed control-plane logs through Fluent Bit is incorrect.</p>
+<p>Continue to <a href="/1-architecture/1-modes/">collection modes</a>
+ before installing anything.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+          <a class="previous" href="/"><span>Previous</span><small>Amazon EKS Logging, Monitoring &amp; Observability</small></a>
+          <a class="next" href="/1-architecture/1-modes/"><span>Next</span><small>1.1 Select collectors without duplicating ingestion</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

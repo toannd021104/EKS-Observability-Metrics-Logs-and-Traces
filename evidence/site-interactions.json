@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "copy_code": true,
+    "image_viewer_opens": true,
+    "original_size_toggle": true,
+    "escape_closes_image": true,
+    "search_results": true,
+    "mobile_menu": true,
+    "mobile_escape": true,
+    "sequential_navigation": true
+  },
+  "passed": true
+}

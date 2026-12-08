@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/9-operations/4-cleanup/">
+  <link rel="canonical" href="http://localhost:1393/9-operations/4-cleanup/">
+  <title>9.4 Remove resources and verify the boundaries · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/9-operations/4-cleanup/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">9.4 Remove resources and verify the boundaries</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" >3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" aria-current="page">9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/9-operations/">9. Operate and defend the design</a><span aria-hidden="true">/</span><span aria-current="page">9.4 Remove resources and verify the boundaries</span></nav>
+    <article id="body-inner">
+      <h1>9.4 Remove resources and verify the boundaries</h1>
+      <h2 id="cleanup-follows-dependencies-and-retained-data">Cleanup follows dependencies and retained data</h2>
+<p>Use only the workshop&rsquo;s state and output-derived resource names. Do not use account-wide delete commands. Capture sanitized evidence before deletion; screenshots of the reference environment do not mean resources remain available.</p>
+<ol>
+<li>Stop traffic and local port-forwards. Delete the optional HPA, fault namespace and workshop autoscaler/event-watcher RBAC. If a node fault ran, confirm kubelet and Node Ready recovered before teardown.</li>
+<li>Remove OAM source links in each source account, then destroy the monitoring sink/policy. Delete any organization centralization rule using its recorded rule ARN and the authorized administrator; inspect destination groups separately because replicated data may remain.</li>
+<li>Destroy the alerts module. That removes filters, alarms, dashboard, SNS topic, EventBridge target/rule, Lambda and its log group. No external SNS endpoint is configured by default.</li>
+<li>For the archive, delete the subscription <strong>before</strong> emptying storage so new records cannot race with cleanup. Destroy the subscription/Firehose first, then list and explicitly remove workshop bucket objects (raw, curated, errors, Athena results). Inspect unfinished multipart uploads and retain intended query evidence before destroying the remaining module. The dedicated Athena workgroup uses <code>force_destroy=true</code> to remove its own queries/history; the S3 bucket still uses <code>force_destroy=false</code>.</li>
+<li>Uninstall the current metrics owner, Fluent Bit, ADOT and business workloads, then delete the workshop EKS add-ons and foundation. Prometheus CRDs and operator-created resources may remain after Helm uninstall; in this dedicated cluster they disappear with cluster deletion. Do not blindly delete shared CRDs on another cluster.</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span>kubectl delete -f labs/app/hpa.yaml --ignore-not-found
+</span></span><span style="display:flex;"><span>kubectl delete namespace obs-faults --ignore-not-found
+</span></span><span style="display:flex;"><span>kubectl delete -f .local/rendered/autoscaler.yaml --ignore-not-found
+</span></span><span style="display:flex;"><span>kubectl delete -f .local/rendered/events.yaml --ignore-not-found
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/alerts destroy
+</span></span></code></pre></div><p>If an optional module was never applied, inspect <code>terraform state list</code> rather than treating its empty state as proof of resource deletion. Keep <code>TF_VAR_region</code> and <code>TF_VAR_cluster_name</code> from its setup.</p>
+<p>For the archive, after verifying the exact output bucket:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/archive destroy -target<span style="color:#000;font-weight:bold">=</span>aws_cloudwatch_log_subscription_filter.app -target<span style="color:#000;font-weight:bold">=</span>aws_kinesis_firehose_delivery_stream.archive
+</span></span></code></pre></div><p>This targeted destroy is intentionally limited to stopping delivery before the full destroy. Empty the exact workshop bucket with <code>aws s3 rm s3://YOUR_OUTPUT_BUCKET --recursive</code>, then run full <code>terraform -chdir=labs/archive destroy</code>. Bucket <code>force_destroy=false</code> prevents accidental silent deletion of retained evidence.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>helm uninstall obs -n observability --wait --ignore-not-found
+</span></span><span style="display:flex;"><span>helm uninstall fluent-bit -n amazon-cloudwatch --wait --ignore-not-found
+</span></span></code></pre></div><p>If the CW add-on is installed, delete it with <code>aws eks delete-addon</code> and wait until it is absent. The metrics switcher is not a cleanup command because it installs an alternative owner. If CodeBuild was used, wait until its build is terminal, remove only its source bucket objects and destroy <code>labs/build</code> with the recorded build variables. The log group/project/role are Terraform-owned. Delete the workshop ECR images explicitly from the output repository; <code>force_delete=false</code> blocks silent removal. Then:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/foundation destroy -var-file<span style="color:#000;font-weight:bold">=</span>../../.local/foundation.tfvars.json
+</span></span><span style="display:flex;"><span>terraform -chdir<span style="color:#000;font-weight:bold">=</span>labs/foundation state list
+</span></span></code></pre></div><p>KMS deletion is scheduled with a seven-day waiting period; record PendingDeletion rather than claiming immediate key erasure. Verify EKS/node groups, EC2 workers/EBS, NAT/EIP, VPC, AMP workspace, Firehose, S3, alarms/Lambda/SNS and workshop log groups are absent using their recorded IDs. AWS-managed EKS service-linked roles can remain and are not billed workshop workloads. Previously ingested CloudWatch metric and X-Ray trace history can remain under service-managed retention after collectors are removed; empty Terraform state does not erase every historical observation. Retain state/output IDs until verification completes, then remove local credentials/kubeconfig/rendered artifacts according to your retention decision.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/9-operations/3-cost/"><span>Previous</span><small>9.3 Control cost without erasing useful evidence</small></a>
+          <a class="next" href="/9-operations/5-verification/"><span>Next</span><small>9.5 Read the verification record and defend the result</small></a>
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

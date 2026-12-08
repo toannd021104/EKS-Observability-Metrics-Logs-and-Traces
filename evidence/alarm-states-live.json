@@ -1,0 +1,17 @@
+[
+  {
+    "name": "eks-observability-lab-app-anomaly",
+    "state": "OK",
+    "reason": "Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching]."
+  },
+  {
+    "name": "eks-observability-lab-app-errors",
+    "state": "ALARM",
+    "reason": "Threshold Crossed: 1 datapoint [8.0 (06/12/26 08:19:00)] was greater than the threshold (0.0)."
+  },
+  {
+    "name": "eks-observability-lab-ca-errors",
+    "state": "ALARM",
+    "reason": "Threshold Crossed: 1 out of the last 1 datapoints [17.0 (06/12/26 08:18:00)] was greater than the threshold (0.0) (minimum 1 datapoint for OK -> ALARM transition)."
+  }
+]

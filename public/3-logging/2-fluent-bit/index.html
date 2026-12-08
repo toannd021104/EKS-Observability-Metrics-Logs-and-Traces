@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace telemetry from its source, build observable services, diagnose failures and design centralized operations.">
+  <link rel="alternate" hreflang="en-US" href="http://localhost:1393/3-logging/2-fluent-bit/">
+  <link rel="canonical" href="http://localhost:1393/3-logging/2-fluent-bit/">
+  <title>3.2 Build a single enriched, buffered Fluent Bit pipeline · Amazon EKS Logging, Monitoring &amp; Observability</title>
+  
+  
+  <link rel="stylesheet" href="/css/workshop.c610cafeb16f9bd0e9b1b660d39cc21d30ed20388d8560aea17d15938c6195b6.css" integrity="sha256-xhDK/rFvm9DpsbZg05zCHTDtIDiNhWCuoX0Vk4xhlbY=">
+  <script defer src="/js/workshop.2485000ed44be756a0cdcd2054fcaab7f0ada0ceee6d1928076f036ac83c7c9c.js" integrity="sha256-JIUADtRL51agzc0gVPyqt/CtoM7ubRkoB28Dasg8fJw="></script>
+</head>
+<body data-search-index="/index.json">
+  <a class="skip-link" href="#body-inner">Skip to content</a>
+  <header class="workshop-header"><a href="/">EKS Observability</a><nav class="language-switcher" aria-label="Language"><a href="/3-logging/2-fluent-bit/" lang="en" hreflang="en-US" aria-current="true">EN</a></nav><button class="search-toggle" aria-label="Find a lesson" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg></button></header>
+  <div class="mobile-toolbar"><button class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open lesson menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button><span class="mobile-page-title">3.2 Build a single enriched, buffered Fluent Bit pipeline</span></div>
+  <button class="desktop-menu-open" aria-label="Open lesson menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg></button>
+  <aside id="sidebar">
+<div class="sidebar-heading"><a class="workshop-title" href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><button class="sidebar-collapse" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button></div>
+<div class="nav-search-panel" hidden><label class="nav-search" for="lesson-search">Find a lesson</label><input id="lesson-search" type="search" placeholder="Lesson title or keyword…" autocomplete="off"></div>
+<p id="search-status" role="status" class="search-status" hidden></p>
+<ul id="search-results" class="search-results" hidden></ul>
+<nav aria-label="Workshop contents" id="lesson-navigation">
+  <ul class="chapters">
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/1-architecture/" >1. Explain the telemetry architecture</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/1-architecture/1-modes/" >1.1 Select collectors without duplicating ingestion</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/2-preparation/" >2. Establish the environment</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/2-preparation/1-foundation/" >2.1 Provision a bounded EKS foundation</a></li>
+            
+            <li><a href="/2-preparation/2-baseline/" >2.2 Establish the two-hop business baseline</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details open>
+          <summary><a href="/3-logging/" >3. Collect logs at the correct layer</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/3-logging/1-control-plane/" >3.1 Enable and interpret control-plane logs</a></li>
+            
+            <li><a href="/3-logging/2-fluent-bit/" aria-current="page">3.2 Build a single enriched, buffered Fluent Bit pipeline</a></li>
+            
+            <li><a href="/3-logging/3-events-autoscaler/" >3.3 Preserve Events and observe the real autoscaler</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/4-metrics/" >4. Understand and collect metrics</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/4-metrics/1-cloudwatch/" >4.1 Collect native metrics with Container Insights</a></li>
+            
+            <li><a href="/4-metrics/2-prometheus/" >4.2 Switch to one Prometheus scraper and Grafana</a></li>
+            
+            <li><a href="/4-metrics/3-amp/" >4.3 Remote-write to Amazon Managed Service for Prometheus</a></li>
+            
+            <li><a href="/4-metrics/4-resource-api/" >4.4 Distinguish autoscaling resource metrics from monitoring</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/5-query/" >5. Query evidence and visualize the right signal</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/5-query/1-live-queries/" >5.1 Query recent logs, metrics and contributors</a></li>
+            
+            <li><a href="/5-query/2-archive/" >5.2 Archive through Firehose and query decoded records with Athena</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/6-alerting/" >6. Turn observations into useful actions</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/6-alerting/1-autoscaler/" >6.1 Count autoscaler errors and prove the alarm path</a></li>
+            
+            <li><a href="/6-alerting/2-faults/" >6.2 Diagnose application, Pod and node failures</a></li>
+            
+            <li><a href="/6-alerting/3-automation/" >6.3 Review anomaly detection, composites and automation</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <a href="/7-tracing/" >7. Trace the business request across services</a>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/8-centralization/" >8. Design centralized access and storage deliberately</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/8-centralization/1-oam/" >8.1 Share regional access through OAM</a></li>
+            
+            <li><a href="/8-centralization/2-org-logs/" >8.2 Replicate new logs with organization centralization</a></li>
+            
+            <li><a href="/8-centralization/3-streams/" >8.3 Compare subscriptions, streams and downstream stores</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+      
+      <li>
+        
+        <details >
+          <summary><a href="/9-operations/" >9. Operate and defend the design</a><span aria-hidden="true" class="chevron"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <ul>
+            
+            <li><a href="/9-operations/1-security/" >9.1 Review security, IAM and networking</a></li>
+            
+            <li><a href="/9-operations/2-troubleshooting/" >9.2 Diagnose the pipeline before changing permissions</a></li>
+            
+            <li><a href="/9-operations/3-cost/" >9.3 Control cost without erasing useful evidence</a></li>
+            
+            <li><a href="/9-operations/4-cleanup/" >9.4 Remove resources and verify the boundaries</a></li>
+            
+            <li><a href="/9-operations/5-verification/" >9.5 Read the verification record and defend the result</a></li>
+            
+          </ul>
+        </details>
+        
+      </li>
+    
+  </ul>
+</nav>
+<div class="nav-resources"><a href="/downloads/lab-source.zip">Download lab source ↓</a></div>
+</aside>
+  <main id="body">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Amazon EKS Logging, Monitoring &amp; Observability</a><span aria-hidden="true">/</span><a href="/3-logging/">3. Collect logs at the correct layer</a><span aria-hidden="true">/</span><span aria-current="page">3.2 Build a single enriched, buffered Fluent Bit pipeline</span></nav>
+    <article id="body-inner">
+      <h1>3.2 Build a single enriched, buffered Fluent Bit pipeline</h1>
+      <h2 id="how-records-leave-a-worker">How records leave a worker</h2>
+<p>The kubelet exposes container stdout/stderr via CRI log files under <code>/var/log/containers</code> symlinked to Pod files. Fluent Bit tails those files with a CRI multiline parser, tracks offsets in SQLite, derives Pod identity from the tag, queries the Kubernetes API for metadata, merges application JSON under <code>data</code>, then sends batches to CloudWatch Logs.</p>
+<p>The DaemonSet also reads the <strong>AL2023 persistent journal</strong> at <code>/var/log/journal</code>: kubelet/containerd units go to <code>dataplane</code>; kernel transport goes to <code>host</code>. This profile does not promise every systemd unit is collected. On the first start, the journal inputs replay records still retained on that node; SQLite offsets then track progress. This is not recovery of records from deleted nodes. If another node image uses volatile journals under <code>/run/log/journal</code>, inspect the node and change the mount/input together; an empty directory can produce a healthy collector with no records.</p>
+<h2 id="install-and-inspect-the-generated-configuration">Install and inspect the generated configuration</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#0086b3">source</span> scripts/env.sh
+</span></span><span style="display:flex;"><span>python3 scripts/render.py
+</span></span><span style="display:flex;"><span>helm repo add eks https://aws.github.io/eks-charts
+</span></span><span style="display:flex;"><span>helm repo update eks
+</span></span><span style="display:flex;"><span>helm upgrade --install fluent-bit eks/aws-for-fluent-bit --version 0.2.1 --namespace amazon-cloudwatch --create-namespace -f .local/rendered/fluent-bit-values.yaml --wait --timeout 5m
+</span></span><span style="display:flex;"><span>kubectl get daemonsets,pods -n amazon-cloudwatch
+</span></span><span style="display:flex;"><span>kubectl get configmaps -n amazon-cloudwatch
+</span></span><span style="display:flex;"><span>kubectl logs -n amazon-cloudwatch -l app.kubernetes.io/instance<span style="color:#000;font-weight:bold">=</span>fluent-bit --tail<span style="color:#000;font-weight:bold">=</span><span style="color:#099">40</span>
+</span></span></code></pre></div><p>Expected: one collector on each eligible Linux node, metadata access and no recurring AccessDenied/output errors. Inspect the rendered ConfigMap: <code>kube.*</code> must map only to <code>application</code>, <code>dataplane.*</code> only to <code>dataplane</code>, and <code>host.*</code> only to <code>host</code>. The role can write those pre-created groups; it cannot create arbitrary groups. Fluent Bit&rsquo;s own namespace is excluded from container input to reduce collection recursion; use <code>kubectl logs</code> for its diagnostics.</p>
+<p><code>Merge_Log On</code>, <code>Merge_Log_Key data</code>, <code>Keep_Log Off</code> makes parsed JSON available as <code>data.severity</code> and <code>data.trace_id</code>. Non-JSON autoscaler output keeps its original <code>log</code> field. Parser/exclude annotations and arbitrary Kubernetes labels are disabled in this teaching pipeline so a workload cannot silently remove evidence or expand metadata cardinality through those options. This is not a guarantee against a workload deliberately refusing to emit logs.</p>
+<h2 id="buffering-is-a-capacity-decision">Buffering is a capacity decision</h2>
+<p>Offsets and chunks live in a writable hostPath, independent of the Pod lifecycle but <strong>not</strong> durable across node replacement. The configuration uses filesystem buffering and per-output filesystem limits of 100/50/50 MB. The tail setting <code>Mem_Buf_Limit=10MB</code> is not a strict total-RAM cap in filesystem mode: chunk controls such as <code>storage.max_chunks_up</code>, backlog memory, plugin state and metadata also matter. The Pod has a 256 MiB limit; this low-traffic run did not establish survival under a sustained export outage, so tune and load-test that budget before production. Unlimited retries do not create unlimited retention: the oldest queued data can be lost when finite limits are exceeded. Rotation can also remove source data before a paused reader catches up. See <a href="https://docs.fluentbit.io/manual/administration/buffering-and-storage">Fluent Bit buffering</a>
+ and <a href="https://docs.fluentbit.io/manual/pipeline/filters/kubernetes">Kubernetes metadata</a>
+.</p>
+<p>For a node-journal query, select the dataplane group and inspect <code>@timestamp</code>, <code>HOSTNAME</code>, <code>SYSTEMD_UNIT</code> and <code>MESSAGE</code>; underscore stripping in this configuration changes the journal field names. The host group selects kernel transport, not every host daemon. Extend unit allowlists deliberately if the operational question needs other systemd services, and test for sensitive content and ingestion volume.</p>
+<p>Generate another successful order, then query recent <code>data.service</code>, <code>data.trace_id</code> and <code>kubernetes.pod_name</code> in the application group. A parsed record with the correct Pod metadata proves more than a green DaemonSet. If metadata is absent, inspect RBAC, tag prefix and API connectivity; if output is absent, inspect AWS identity, group names, Region, KMS, network and retry logs separately.</p>
+
+    </article>
+    
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+    
+    <nav class="page-navigation" aria-label="Lesson navigation">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <a class="previous" href="/3-logging/1-control-plane/"><span>Previous</span><small>3.1 Enable and interpret control-plane logs</small></a>
+          <a class="next" href="/3-logging/3-events-autoscaler/"><span>Next</span><small>3.3 Preserve Events and observe the real autoscaler</small></a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+    </nav>
+  </main>
+  <footer class="workshop-footer"><span>Amazon EKS Logging, Monitoring &amp; Observability · Independent hands-on workshop</span><a href="/downloads/lab-source.zip">Lab source</a></footer>
+</body>
+</html>
+

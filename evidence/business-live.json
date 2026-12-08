@@ -1,0 +1,8 @@
+{
+  "baseline_http": 200,
+  "two_hop_reserved": true,
+  "trace_context_shared": true,
+  "injected_error_http": 500,
+  "error_trace_id": "6b151a7d5dce933dc3013a86fbeed534",
+  "status": "live executed on EKS"
+}

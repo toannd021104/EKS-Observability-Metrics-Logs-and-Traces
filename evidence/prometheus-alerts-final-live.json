@@ -1,0 +1,74 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "ALERTS",
+          "alertname": "WorkshopOOM",
+          "alertstate": "firing",
+          "container": "oom",
+          "endpoint": "http",
+          "instance": "10.84.11.32:8080",
+          "job": "kube-state-metrics",
+          "namespace": "obs-faults",
+          "pod": "oom",
+          "reason": "OOMKilled",
+          "service": "obs-kube-state-metrics",
+          "severity": "warning",
+          "uid": "f274a0b0-3a7d-41e2-9779-4a9325d7d881"
+        },
+        "value": [
+          1796546769.524,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "ALERTS",
+          "alertname": "WorkshopRepeatedRestarts",
+          "alertstate": "firing",
+          "container": "oom",
+          "namespace": "obs-faults",
+          "pod": "oom",
+          "severity": "warning"
+        },
+        "value": [
+          1796546769.524,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "ALERTS",
+          "alertname": "WorkshopCrashLoop",
+          "alertstate": "firing",
+          "container": "crash",
+          "namespace": "obs-faults",
+          "pod": "crash",
+          "severity": "warning"
+        },
+        "value": [
+          1796546769.524,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "ALERTS",
+          "alertname": "WorkshopCrashLoop",
+          "alertstate": "firing",
+          "container": "oom",
+          "namespace": "obs-faults",
+          "pod": "oom",
+          "severity": "warning"
+        },
+        "value": [
+          1796546769.524,
+          "1"
+        ]
+      }
+    ]
+  }
+}

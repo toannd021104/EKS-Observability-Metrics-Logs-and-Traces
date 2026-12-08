@@ -1,0 +1,32 @@
+[
+  {
+    "case": 1,
+    "expected": 1,
+    "matches": 1,
+    "data": "synthetic"
+  },
+  {
+    "case": 2,
+    "expected": 0,
+    "matches": 0,
+    "data": "synthetic"
+  },
+  {
+    "case": 3,
+    "expected": 0,
+    "matches": 0,
+    "data": "synthetic"
+  },
+  {
+    "case": 4,
+    "expected": 0,
+    "matches": 0,
+    "data": "synthetic"
+  },
+  {
+    "case": 5,
+    "expected": 1,
+    "matches": 1,
+    "data": "synthetic"
+  }
+]

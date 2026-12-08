@@ -1,0 +1,33 @@
+{
+    "RuleName": "",
+    "Rule": {
+        "Source": {
+            "Regions": [
+                ""
+            ],
+            "Scope": "",
+            "SourceLogsConfiguration": {
+                "LogGroupSelectionCriteria": "",
+                "EncryptedLogGroupStrategy": "ALLOW"
+            }
+        },
+        "Destination": {
+            "Region": "",
+            "Account": "",
+            "DestinationLogsConfiguration": {
+                "LogsEncryptionConfiguration": {
+                    "EncryptionStrategy": "CUSTOMER_MANAGED",
+                    "KmsKeyArn": "",
+                    "EncryptionConflictResolutionStrategy": "ALLOW"
+                },
+                "BackupConfiguration": {
+                    "Region": "",
+                    "KmsKeyArn": ""
+                }
+            }
+        }
+    },
+    "Tags": {
+        "KeyName": ""
+    }
+}

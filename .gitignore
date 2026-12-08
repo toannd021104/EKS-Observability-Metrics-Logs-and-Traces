@@ -1,0 +1,15 @@
+.local/
+.venv/
+**/.terraform/
+**/terraform.tfstate*
+**/*.tfvars
+**/*.tfvars.json
+**/*.tfplan
+**/__pycache__/
+**/*.pyc
+**/handler.zip
+workshop/public/
+workshop/resources/
+workshop/static/downloads/*.zip
+research/*-chart.tgz
+research/official/

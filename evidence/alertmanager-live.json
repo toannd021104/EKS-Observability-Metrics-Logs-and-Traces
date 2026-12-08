@@ -1,0 +1,30 @@
+{
+  "status": "actual Alertmanager API response",
+  "alerts": [
+    {
+      "alertname": "KubeCPUOvercommit",
+      "status": "active",
+      "namespace": null
+    },
+    {
+      "alertname": "Watchdog",
+      "status": "active",
+      "namespace": null
+    },
+    {
+      "alertname": "WorkshopOOM",
+      "status": "active",
+      "namespace": "obs-faults"
+    },
+    {
+      "alertname": "WorkshopRepeatedRestarts",
+      "status": "active",
+      "namespace": "obs-faults"
+    },
+    {
+      "alertname": "WorkshopRepeatedRestarts",
+      "status": "active",
+      "namespace": "obs-faults"
+    }
+  ]
+}

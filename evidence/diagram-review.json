@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "diagram": "overview",
+      "nodes": 13,
+      "edges": 8,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "logging",
+      "nodes": 6,
+      "edges": 6,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "metrics",
+      "nodes": 9,
+      "edges": 8,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "tracing",
+      "nodes": 5,
+      "edges": 5,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "alerts",
+      "nodes": 9,
+      "edges": 8,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "access",
+      "nodes": 8,
+      "edges": 7,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "central-storage",
+      "nodes": 6,
+      "edges": 6,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    },
+    {
+      "diagram": "archive",
+      "nodes": 6,
+      "edges": 5,
+      "outer_frame_ratio": 1.618,
+      "nested_geometry_parity": true,
+      "orthogonal_routes": true,
+      "unrelated_icon_collisions": 0
+    }
+  ],
+  "scope": "Static architecture review; no new cloud deployment."
+}

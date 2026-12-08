@@ -1,0 +1,57 @@
+name: Build Hugo workshop
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the workshop to configured GitHub Pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: workshop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install reference-compatible Hugo Extended
+        env:
+          HUGO_VERSION: 0.128.0
+        run: |
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" -o "$RUNNER_TEMP/hugo.tar.gz"
+          echo "a39cd72eff188f8596f09f3a7db9195477c4ce21072d286832f9fde15ba5d336  $RUNNER_TEMP/hugo.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+      - name: Package lab source
+        run: python3 scripts/package-lab.py
+      - name: Build for the repository Pages path
+        env:
+          REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          repo_name="${REPOSITORY#*/}"
+          if [ "$repo_name" = "${OWNER,,}.github.io" ]; then
+            site_url="https://${OWNER,,}.github.io/"
+          else
+            site_url="https://${OWNER,,}.github.io/$repo_name/"
+          fi
+          "$RUNNER_TEMP/hugo" --source workshop --minify --baseURL "$site_url" --destination "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

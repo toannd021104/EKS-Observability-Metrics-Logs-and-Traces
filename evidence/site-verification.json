@@ -1,0 +1,308 @@
+{
+  "pages": [
+    {
+      "route": "1-architecture/1-modes/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "1-architecture/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/1-architecture/overview.svg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "2-preparation/1-foundation/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "2-preparation/2-baseline/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "2-preparation/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "3-logging/1-control-plane/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/3-logging/1-control-plane/control-streams-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "3-logging/2-fluent-bit/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "3-logging/3-events-autoscaler/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "3-logging/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/3-logging/logging.svg",
+          "loaded": true
+        },
+        {
+          "src": "/3-logging/log-groups-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "4-metrics/1-cloudwatch/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/4-metrics/1-cloudwatch/native-cpu-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "4-metrics/2-prometheus/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/4-metrics/2-prometheus/prometheus-targets-live.png",
+          "loaded": true
+        },
+        {
+          "src": "/4-metrics/2-prometheus/grafana-orders-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "4-metrics/3-amp/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "4-metrics/4-resource-api/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "4-metrics/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/4-metrics/metrics.svg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "5-query/1-live-queries/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/5-query/1-live-queries/log-correlation-record.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "5-query/2-archive/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/5-query/2-archive/archive.svg",
+          "loaded": true
+        },
+        {
+          "src": "/5-query/2-archive/athena-record.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "5-query/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "6-alerting/1-autoscaler/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/6-alerting/1-autoscaler/error-metrics-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "6-alerting/2-faults/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/6-alerting/2-faults/pod-fault-record.png",
+          "loaded": true
+        },
+        {
+          "src": "/6-alerting/2-faults/node-fault-record.png",
+          "loaded": true
+        },
+        {
+          "src": "/6-alerting/2-faults/prometheus-alerts-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "6-alerting/3-automation/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "6-alerting/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/6-alerting/alerts.svg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "7-tracing/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/7-tracing/tracing.svg",
+          "loaded": true
+        },
+        {
+          "src": "/7-tracing/xray-services-live.png",
+          "loaded": true
+        },
+        {
+          "src": "/7-tracing/xray-trace-live.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "8-centralization/1-oam/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/8-centralization/1-oam/access.svg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "8-centralization/2-org-logs/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/8-centralization/2-org-logs/central-storage.svg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "route": "8-centralization/3-streams/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "8-centralization/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "9-operations/1-security/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "9-operations/2-troubleshooting/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "9-operations/3-cost/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "9-operations/4-cleanup/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "9-operations/5-verification/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "9-operations/",
+      "lang": "en-US",
+      "overflow": false,
+      "images": []
+    },
+    {
+      "route": "",
+      "lang": "en-US",
+      "overflow": false,
+      "images": [
+        {
+          "src": "/overview.svg",
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "javascript_http_errors": [],
+  "mobile_no_page_overflow": true,
+  "status": "browser-executed"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "module": "foundation",
+    "passed": true,
+    "output": "Success! The configuration is valid.\n\n"
+  },
+  {
+    "module": "alerts",
+    "passed": true,
+    "output": "Success! The configuration is valid.\n\n"
+  },
+  {
+    "module": "archive",
+    "passed": true,
+    "output": "Success! The configuration is valid.\n\n"
+  },
+  {
+    "module": "build",
+    "passed": true,
+    "output": "Success! The configuration is valid.\n\n"
+  },
+  {
+    "module": "oam/monitor",
+    "passed": true,
+    "output": "Success! The configuration is valid.\n\n"
+  },
+  {
+    "module": "oam/source",
+    "passed": true,
+    "output": "Success! The configuration is valid.\n\n"
+  }
+]
